@@ -170,3 +170,20 @@
     background: var(--lk-glass-tint-strong);
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
+  .lk-glass--interactive:hover > .lk-glass__sheen {
+    background:
+      radial-gradient(
+        ellipse 120px 100px at var(--lk-glass-light-x, 50%) var(--lk-glass-light-y, 0%),
+        var(--lk-glass-highlight),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        var(--lk-glass-border),
+        transparent 45%,
+        var(--lk-glass-border-soft)
+      );
+  }
+}

@@ -87,9 +87,9 @@
   --lk-glass-inner-shadow: rgba(20, 30, 60, 0.12);
 
   /* drop shadows for floating glass */
-  --lk-shadow-1: 0 1px 2px rgba(20, 30, 60, 0.1), 0 2px 6px rgba(20, 30, 60, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(20, 30, 60, 0.14), 0 2px 6px rgba(20, 30, 60, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(20, 30, 60, 0.22), 0 8px 18px rgba(20, 30, 60, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(20, 30, 60, 0.1), 0 8px 16px -8px rgba(20, 30, 60, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(20, 30, 60, 0.14), 0 8px 16px -7px rgba(20, 30, 60, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(20, 30, 60, 0.22), 0 18px 40px -12px rgba(20, 30, 60, 0.12);
 
   /* dimming layer behind portaled overlays (Modal / Sheet) */
   --lk-scrim: rgba(0, 0, 0, 0.4);
@@ -123,9 +123,9 @@
   --lk-glass-saturate: 1.8;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 
   --lk-scrim: rgba(0, 0, 0, 0.55);
 
@@ -157,9 +157,9 @@
     --lk-glass-saturate: 1.8;
     --lk-glass-brightness: 1.12;
 
-    --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-    --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-    --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+    --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+    --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+    --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 
     --lk-scrim: rgba(0, 0, 0, 0.55);
 

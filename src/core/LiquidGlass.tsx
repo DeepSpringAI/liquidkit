@@ -1,5 +1,5 @@
 import { forwardRef, memo, useMemo } from 'react'
-import type { AllHTMLAttributes, CSSProperties, ElementType } from 'react'
+import type { AllHTMLAttributes, CSSProperties, ElementType, PointerEvent } from 'react'
 import { cx } from '../utils/cx'
 import { mergeRefs } from '../utils/mergeRefs'
 import { useInView } from '../utils/useInView'
@@ -60,6 +60,7 @@ const LiquidGlassInner = forwardRef<HTMLElement, LiquidGlassProps>(function Liqu
     elevation = 2,
     sheen = true,
     interactive = false,
+    onPointerMove,
     refraction,
     dispersion,
     bezel,
@@ -105,6 +106,18 @@ const LiquidGlassInner = forwardRef<HTMLElement, LiquidGlassProps>(function Liqu
     <Comp
       ref={setRefs}
       className={cx('lk-glass', interactive && 'lk-glass--interactive', className)}
+      onPointerMove={
+        interactive
+          ? (event: PointerEvent<HTMLElement>) => {
+              onPointerMove?.(event)
+              if (event.pointerType === 'touch') return
+              const surface = event.currentTarget
+              const bounds = surface.getBoundingClientRect()
+              surface.style.setProperty('--lk-glass-light-x', `${event.clientX - bounds.left}px`)
+              surface.style.setProperty('--lk-glass-light-y', `${event.clientY - bounds.top}px`)
+            }
+          : onPointerMove
+      }
       data-tint={tint}
       data-material={material}
       data-elevation={elevation}

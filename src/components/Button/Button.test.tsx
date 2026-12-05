@@ -16,6 +16,14 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Ghost' })).toHaveClass('lk-btn--ghost')
   })
 
+  it('tracks the shared glass reflection on a pill button', () => {
+    render(<Button pill>Email</Button>)
+    const button = screen.getByRole('button', { name: 'Email' })
+    fireEvent.pointerMove(button, { pointerType: 'mouse', clientX: 20, clientY: 7 })
+    expect(button.style.getPropertyValue('--lk-glass-light-x')).toBe('20px')
+    expect(button.style.getPropertyValue('--lk-glass-light-y')).toBe('7px')
+  })
+
   it('respects disabled', () => {
     const onClick = vi.fn()
     render(
