@@ -95,6 +95,7 @@ const ButtonInner = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       as={Comp}
       ref={ref as never}
       interactive
+      elevation={1}
       pill={pill}
       radius={RADIUS[size]}
       tint={variant === 'accent' ? 'accent' : 'auto'}

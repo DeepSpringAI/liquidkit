@@ -29,7 +29,7 @@ export interface LiquidGlassProps extends Omit<AllHTMLAttributes<HTMLElement>, '
   tint?: GlassTint
   /** Drop-shadow depth. @default 2 */
   elevation?: 0 | 1 | 2 | 3
-  /** Diagonal specular sheen. @default true */
+  /** Pointer reflection on the rim of interactive surfaces. @default true */
   sheen?: boolean
   /** Add hover/press affordance. */
   interactive?: boolean
@@ -146,7 +146,7 @@ LiquidGlassInner.displayName = 'LiquidGlass'
 
 /**
  * The core Liquid Glass surface: a translucent element that frosts whatever sits
- * behind it, with a specular bevel and sheen. Every other LiquidKit component
+ * behind it, with a hairline edge and an interactive rim reflection. Every other LiquidKit component
  * composes this primitive.
  *
  * Memoized so a parent re-render doesn't cascade into every glass surface on

@@ -116,20 +116,9 @@
   height: 34px;
 }
 
-/* light: a plain white disc on the left */
-.lk-theme-toggle[data-mode='light'] .lk-theme-toggle__highlight {
-  background: linear-gradient(180deg, #ffffff, #f1f4f9);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.18),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95);
-}
-/* dark: a silvery moon button that shines with a soft cool glow */
-.lk-theme-toggle[data-mode='dark'] .lk-theme-toggle__highlight {
-  background: linear-gradient(180deg, rgba(64, 70, 88, 0.96), rgba(34, 38, 52, 0.94));
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 0 14px 2px rgba(214, 224, 250, 0.4),
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+.lk-theme-toggle__highlight {
+  background: var(--lk-glass-tint-strong);
+  box-shadow: var(--lk-shadow-1);
 }
 .lk-theme-toggle--sm[data-mode='dark'] .lk-theme-toggle__highlight {
   transform: translate(26px, -50%);
