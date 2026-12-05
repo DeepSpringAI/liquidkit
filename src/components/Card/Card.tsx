@@ -17,6 +17,7 @@ const CardInner = forwardRef<HTMLDivElement, CardProps>(function Card(
   return (
     <LiquidGlass
       ref={ref as never}
+      elevation={0}
       radius={radius}
       className={cx('lk-card', padding !== 'none' && `lk-card--pad-${padding}`, className)}
       {...rest}
@@ -27,5 +28,5 @@ const CardInner = forwardRef<HTMLDivElement, CardProps>(function Card(
 })
 CardInner.displayName = 'Card'
 
-/** A glass panel/card surface. Thin wrapper over LiquidGlass with padding presets. */
+/** A glass panel/card surface with no drop shadow by default. Thin wrapper over LiquidGlass with padding presets. */
 export const Card = memo(CardInner)
