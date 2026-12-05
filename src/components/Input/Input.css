@@ -55,9 +55,7 @@
   height: 20px;
 }
 
-/* Glassy activation glow — identical recipe to SearchField so activation
-   reads the same across inputs: accent hairline + soft halo + diffuse glow,
-   no dark drop shadow (the glass bevel already supplies the inner highlight). */
+/* Match the focus ring on SearchField. */
 .lk-input:focus-within {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--lk-accent) 55%, transparent),

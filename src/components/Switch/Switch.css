@@ -130,8 +130,7 @@
 .lk-switch[data-checked='true'] .lk-switch__thumb--glow {
   box-shadow:
     0 0 16px 2px var(--lk-accent),
-    0 0 6px 0 var(--lk-accent),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    0 0 6px 0 var(--lk-accent);
 }
 
 /* Reflection glint on every pill's BORDER: a diagonal specular streak clipped
@@ -143,7 +142,7 @@
   border-radius: 999px;
   pointer-events: none;
   z-index: 5;
-  padding: 2px; /* rim thickness the reflection rides on */
+  padding: var(--lk-glass-rim);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);

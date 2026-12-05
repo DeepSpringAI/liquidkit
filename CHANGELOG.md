@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.2
+
+- Shared glass surfaces use a single resting edge with soft exterior shadows and a pointer-following rim reflection. Tabs and dock selections use a tint. Toolbars, sliders and toggles use simpler surfaces, and button hover and press movement is smaller.
+
 ### Added
 
 - **The catalog is server-rendered and hydrated in CI.** `src/test/hydration.test.tsx` walks the

@@ -19,10 +19,7 @@
   inset-inline-start: 4px;
   width: calc((100% - 8px) / var(--lk-tabs-count, 1));
   border-radius: var(--lk-radius-full);
-  background: var(--lk-glass-tint-strong);
-  box-shadow:
-    inset 0 1px 0 var(--lk-glass-highlight),
-    var(--lk-shadow-1);
+  background: var(--lk-accent-soft);
   /* JS sets --lk-tabs-x to (activeIndex * 100%); CSS owns the sign so the
      indicator travels toward the inline-end in RTL (translateX isn't logical). */
   transform: translateX(var(--lk-tabs-x, 0));

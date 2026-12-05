@@ -59,20 +59,14 @@
   justify-content: center;
   border-radius: 50%;
   color: var(--lk-accent-fg);
-  background:
-    radial-gradient(120% 120% at 30% 25%, rgba(255, 255, 255, 0.5), transparent 55%),
-    var(--lk-accent);
+  background: var(--lk-accent);
 }
 .lk-toolbar__item--primary:hover {
   color: var(--lk-accent-fg);
-  background:
-    radial-gradient(120% 120% at 30% 25%, rgba(255, 255, 255, 0.6), transparent 55%),
-    var(--lk-accent);
+  background: color-mix(in srgb, var(--lk-accent) 90%, var(--lk-fg));
 }
 .lk-toolbar__item--glow {
-  box-shadow:
-    0 0 18px 1px var(--lk-accent),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 18px 1px var(--lk-accent);
 }
 
 /* bare (no glass container) — for embedding inside another surface */

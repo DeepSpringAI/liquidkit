@@ -48,8 +48,7 @@
 }
 .lk-dock__item.is-active {
   color: var(--lk-fg);
-  background: var(--lk-glass-tint-strong);
-  box-shadow: inset 0 1px 0 var(--lk-glass-highlight);
+  background: var(--lk-accent-soft);
 }
 .lk-dock__item:focus-visible {
   outline: 2px solid var(--lk-accent);

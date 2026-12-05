@@ -88,31 +88,16 @@
   background: transparent;
 }
 
-/* hairline border with crisp edge-only highlight/shade — no interior bleed.
-   The surface stays clean glass; all the light play lives on this rim. */
+/* The resting edge is a single hairline. The soft exterior shadow conveys depth. */
 .lk-glass__bevel {
   z-index: 2;
   border: 1px solid var(--lk-glass-border-soft);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in srgb, var(--lk-glass-highlight) 50%, transparent),
-    inset 0 -1px 0 0 var(--lk-glass-inner-shadow);
 }
 
-/* specular rim: two mirrored glows clipped to the border ring — one on the
-   top edge, its mirror on the bottom edge, fading to nothing through the
-   middle. The light rides the edge, never the face. */
+/* Mask the pointer reflection to the rounded rim. */
 .lk-glass__sheen {
   z-index: 3;
   padding: var(--lk-glass-rim);
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.06) 20%,
-    rgba(255, 255, 255, 0) 42%,
-    rgba(255, 255, 255, 0) 58%,
-    rgba(255, 255, 255, 0.06) 80%,
-    rgba(255, 255, 255, 0.42) 100%
-  );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -173,17 +158,10 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
   .lk-glass--interactive:hover > .lk-glass__sheen {
-    background:
-      radial-gradient(
-        ellipse 120px 100px at var(--lk-glass-light-x, 50%) var(--lk-glass-light-y, 0%),
-        var(--lk-glass-highlight),
-        transparent
-      ),
-      linear-gradient(
-        to bottom,
-        var(--lk-glass-border),
-        transparent 45%,
-        var(--lk-glass-border-soft)
-      );
+    background: radial-gradient(
+      ellipse 120px 100px at var(--lk-glass-light-x, 50%) var(--lk-glass-light-y, 0%),
+      var(--lk-glass-highlight),
+      transparent
+    );
   }
 }
