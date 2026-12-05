@@ -15,27 +15,3 @@
 .lk-card--pad-lg {
   padding: 32px;
 }
-
-/* Negative spread keeps the soft contact shadow inside the rounded footprint. */
-.lk-card[data-elevation='1'] {
-  box-shadow:
-    0 2px 4px -2px var(--lk-glass-inner-shadow),
-    0 8px 16px -8px var(--lk-glass-inner-shadow);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
-  .lk-card.lk-glass--interactive:hover > .lk-glass__sheen {
-    background:
-      radial-gradient(
-        ellipse 120px 100px at var(--lk-card-light-x, 50%) var(--lk-card-light-y, 0%),
-        var(--lk-glass-highlight),
-        transparent
-      ),
-      linear-gradient(
-        to bottom,
-        var(--lk-glass-border),
-        transparent 45%,
-        var(--lk-glass-border-soft)
-      );
-  }
-}

@@ -57,9 +57,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(5, 57, 49, 0.1), 0 2px 6px rgba(5, 57, 49, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(5, 57, 49, 0.14), 0 2px 6px rgba(5, 57, 49, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(5, 57, 49, 0.22), 0 8px 18px rgba(5, 57, 49, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(5, 57, 49, 0.1), 0 8px 16px -8px rgba(5, 57, 49, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(5, 57, 49, 0.14), 0 8px 16px -7px rgba(5, 57, 49, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(5, 57, 49, 0.22), 0 18px 40px -12px rgba(5, 57, 49, 0.12);
 }
 [data-theme='dark'][data-palette='aurora'] {
   --lk-bg: #04100e;
@@ -85,9 +85,9 @@
   --lk-glass-saturate: 1.85;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
 /* ===========================================================================
@@ -117,9 +117,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(10, 25, 49, 0.1), 0 2px 6px rgba(10, 25, 49, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(10, 25, 49, 0.14), 0 2px 6px rgba(10, 25, 49, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(10, 25, 49, 0.22), 0 8px 18px rgba(10, 25, 49, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(10, 25, 49, 0.1), 0 8px 16px -8px rgba(10, 25, 49, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(10, 25, 49, 0.14), 0 8px 16px -7px rgba(10, 25, 49, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(10, 25, 49, 0.22), 0 18px 40px -12px rgba(10, 25, 49, 0.12);
 }
 [data-theme='dark'][data-palette='indigo'] {
   --lk-bg: #00002a;
@@ -145,9 +145,9 @@
   --lk-glass-saturate: 1.8;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
 /* ===========================================================================
@@ -177,9 +177,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(28, 12, 56, 0.1), 0 2px 6px rgba(28, 12, 56, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(28, 12, 56, 0.14), 0 2px 6px rgba(28, 12, 56, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(28, 12, 56, 0.22), 0 8px 18px rgba(28, 12, 56, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(28, 12, 56, 0.1), 0 8px 16px -8px rgba(28, 12, 56, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(28, 12, 56, 0.14), 0 8px 16px -7px rgba(28, 12, 56, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(28, 12, 56, 0.22), 0 18px 40px -12px rgba(28, 12, 56, 0.12);
 }
 [data-theme='dark'][data-palette='orchid'] {
   --lk-bg: #0c0618;
@@ -205,9 +205,9 @@
   --lk-glass-saturate: 1.85;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
 /* ===========================================================================
@@ -237,9 +237,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(20, 29, 38, 0.1), 0 2px 6px rgba(20, 29, 38, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(20, 29, 38, 0.14), 0 2px 6px rgba(20, 29, 38, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(20, 29, 38, 0.22), 0 8px 18px rgba(20, 29, 38, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(20, 29, 38, 0.1), 0 8px 16px -8px rgba(20, 29, 38, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(20, 29, 38, 0.14), 0 8px 16px -7px rgba(20, 29, 38, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(20, 29, 38, 0.22), 0 18px 40px -12px rgba(20, 29, 38, 0.12);
 }
 [data-theme='dark'][data-palette='amber'] {
   --lk-bg: #0c1519;
@@ -265,9 +265,9 @@
   --lk-glass-saturate: 1.8;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
 /* ===========================================================================
@@ -297,9 +297,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(4, 40, 50, 0.1), 0 2px 6px rgba(4, 40, 50, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(4, 40, 50, 0.14), 0 2px 6px rgba(4, 40, 50, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(4, 40, 50, 0.22), 0 8px 18px rgba(4, 40, 50, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(4, 40, 50, 0.1), 0 8px 16px -8px rgba(4, 40, 50, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(4, 40, 50, 0.14), 0 8px 16px -7px rgba(4, 40, 50, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(4, 40, 50, 0.22), 0 18px 40px -12px rgba(4, 40, 50, 0.12);
 }
 [data-theme='dark'][data-palette='glacier'] {
   --lk-bg: #02141a;
@@ -325,9 +325,9 @@
   --lk-glass-saturate: 1.85;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
 /* ===========================================================================
@@ -357,9 +357,9 @@
   --lk-glass-saturate: 1.7;
   --lk-glass-brightness: 1.05;
 
-  --lk-shadow-1: 0 1px 2px rgba(58, 7, 31, 0.1), 0 2px 6px rgba(58, 7, 31, 0.08);
-  --lk-shadow-2: 0 6px 16px rgba(58, 7, 31, 0.14), 0 2px 6px rgba(58, 7, 31, 0.1);
-  --lk-shadow-3: 0 18px 50px rgba(58, 7, 31, 0.22), 0 8px 18px rgba(58, 7, 31, 0.12);
+  --lk-shadow-1: 0 2px 4px -2px rgba(58, 7, 31, 0.1), 0 8px 16px -8px rgba(58, 7, 31, 0.08);
+  --lk-shadow-2: 0 3px 7px -4px rgba(58, 7, 31, 0.14), 0 8px 16px -7px rgba(58, 7, 31, 0.1);
+  --lk-shadow-3: 0 6px 14px -6px rgba(58, 7, 31, 0.22), 0 18px 40px -12px rgba(58, 7, 31, 0.12);
 }
 [data-theme='dark'][data-palette='rose'] {
   --lk-bg: #0e040a;
@@ -385,7 +385,7 @@
   --lk-glass-saturate: 1.8;
   --lk-glass-brightness: 1.12;
 
-  --lk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --lk-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lk-shadow-1: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --lk-shadow-2: 0 3px 7px -4px rgba(0, 0, 0, 0.55), 0 8px 16px -7px rgba(0, 0, 0, 0.4);
+  --lk-shadow-3: 0 6px 14px -6px rgba(0, 0, 0, 0.65), 0 18px 40px -12px rgba(0, 0, 0, 0.45);
 }
