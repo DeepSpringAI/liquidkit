@@ -19,11 +19,16 @@
 
 .lk-modal__panel {
   position: relative;
+  background-color: var(--lk-bg);
   max-width: 100%;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   animation: lk-pop var(--lk-spring-duration) var(--lk-spring-bounce);
+}
+/* The panel paints its own opaque base. Its children can still use glass. */
+.lk-modal__panel > .lk-glass__refraction {
+  display: none;
 }
 .lk-modal__panel .lk-glass__content {
   display: flex;

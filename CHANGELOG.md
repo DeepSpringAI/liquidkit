@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.3
+
+- Modal panels use an opaque theme background so underlying content stays outside the dialog. The scrim, rounded edge and exterior shadow remain.
+
 ### DeepSpring 0.5.1-deepspring.2
 
 - Shared glass surfaces use a single resting edge with soft exterior shadows and a pointer-following rim reflection. Tabs and dock selections use a tint. Toolbars, sliders and toggles use simpler surfaces, and button hover and press movement is smaller.
