@@ -17,11 +17,20 @@
   animation: lk-fade var(--lk-duration) var(--lk-ease);
 }
 
+/* Opaque dialog surface, also available to application-owned drawers. */
+.lk-panel-surface {
+  background-color: var(--lk-bg-elev);
+  border: 1px solid var(--lk-separator);
+  border-radius: var(--lk-radius-lg);
+  box-shadow: var(--lk-shadow-3);
+  color: var(--lk-fg);
+}
+
 .lk-modal__panel {
   position: relative;
-  background-color: var(--lk-bg);
   max-width: 100%;
   max-height: 90vh;
+  max-height: calc(100dvh - 48px);
   display: flex;
   flex-direction: column;
   animation: lk-pop var(--lk-spring-duration) var(--lk-spring-bounce);
@@ -30,7 +39,7 @@
 .lk-modal__panel > .lk-glass__refraction {
   display: none;
 }
-.lk-modal__panel .lk-glass__content {
+.lk-modal__panel > .lk-glass__content {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -42,17 +51,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 22px 0;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--lk-separator);
 }
 .lk-modal__title {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--lk-fg);
 }
 .lk-modal__body {
-  padding: 14px 22px;
+  padding: 18px 22px;
   overflow: auto;
   color: var(--lk-fg-muted);
   line-height: 1.55;
@@ -61,7 +71,8 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  padding: 6px 22px 20px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--lk-separator);
 }
 
 @media (prefers-reduced-motion: reduce) {
