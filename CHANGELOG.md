@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.16
+
+- Make optical glass look the same in Chrome, Safari and Firefox. Chrome took its rim weight from the lens map's blue channel. On a wide-gamut display Chrome converts that image to the display's colour space, so the weight was about 15% across the whole panel and the sharp page showed through the frost. Both the Chromium filter and the new CSS mask in Safari and Firefox now read one alpha-only frost mask. Safari and Firefox also use Chromium's 7 px lens frost, without the material's saturation and brightness, unless the person asks for less transparency, more contrast or less motion.
+
 ## 0.5.1-deepspring.15
 
 - Make the Safari and Firefox lens bend content behind detached overlays and floating bars. WebKit ignores an SVG filter on any element that contains a scrolling container, and it resolves user-space filter coordinates against that scroller. The lens now filters the largest elements under the glass that hold no scroller or fixed layer, places its map in element-relative fractions, and normalizes the displacement so Safari, Firefox and Chromium bend by the same 22 CSS pixels.
