@@ -64,7 +64,6 @@
 }
 .lk-glass[data-material='regular'] {
   --lk-glass-blur: var(--lk-mat-regular-blur);
-  --lk-surface-tint: var(--lk-mat-regular-tint);
 }
 .lk-glass[data-material='thick'] {
   --lk-glass-blur: var(--lk-mat-thick-blur);
@@ -93,34 +92,6 @@
 .lk-glass__bevel {
   z-index: 2;
   border: 1px solid var(--lk-glass-border-soft);
-}
-
-/* Larger glass surfaces catch the palette at the lower edge. Keep nested
-   controls independent: only the surface's own optical layers are styled. */
-:is(.lk-card, .lk-sidebar, .lk-list__surface, .lk-toolbar, .lk-glass[data-material='regular'])
-  > .lk-glass__bevel {
-  border-color: color-mix(in srgb, var(--lk-accent) 16%, var(--lk-glass-border-soft));
-  border-top-color: var(--lk-glass-highlight);
-  box-shadow:
-    inset 0 1px 1px var(--lk-glass-border),
-    inset 0 -1px 2px color-mix(in srgb, var(--lk-accent) 14%, transparent);
-}
-
-@media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
-  :is(
-      .lk-card,
-      .lk-sidebar,
-      .lk-list__surface,
-      .lk-toolbar,
-      .lk-glass[data-material='regular']
-    )[data-tint='auto']
-    > .lk-glass__tint {
-    background: color-mix(
-      in srgb,
-      var(--lk-accent) 4%,
-      var(--lk-surface-tint, var(--lk-glass-tint))
-    );
-  }
 }
 
 /* Mask the pointer reflection to the rounded rim. */

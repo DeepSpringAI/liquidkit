@@ -242,6 +242,8 @@ The glass surface is a plain `backdrop-filter`, supported by every current brows
 
 Anywhere `backdrop-filter` is missing entirely, surfaces fall back to a translucent tinted panel — layouts never break, you just lose the frost.
 
+The DeepSpring fork supports `edgeLens` on floating bars. On Chromium at the high effects tier, it bends the live backdrop near the rim. Other tiers, browsers and reduced-effects preferences use the standard material. The map updates on resize. Keep the effect off ordinary cards and buttons.
+
 > **Removed in 0.4.0:** earlier versions ran an SVG `feDisplacementMap` engine to bend the backdrop like a lens. It only rendered in Chromium, cost a GPU pass per surface, and didn't look convincing at real component sizes. The `refraction`, `dispersion`, `bezel` and `glass` props are still accepted (and ignored) for one deprecation cycle.
 
 ## ⚡ Performance

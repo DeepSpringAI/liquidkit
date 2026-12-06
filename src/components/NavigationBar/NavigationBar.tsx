@@ -47,6 +47,7 @@ export const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(functio
 
   return (
     <LiquidGlass
+      edgeLens
       as="header"
       ref={ref as never}
       radius={0}

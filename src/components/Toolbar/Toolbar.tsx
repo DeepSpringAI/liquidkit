@@ -73,6 +73,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar
 
   return (
     <LiquidGlass
+      edgeLens
       ref={ref as never}
       pill
       tint={tint}
