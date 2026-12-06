@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.6
+
+- Restore the original button material and interaction styling from 0.5.1-deepspring.3.
+
 ### DeepSpring 0.5.1-deepspring.5
 
 - Enabled buttons show a translucent, frosted face with a curved highlight and soft edge. On pointer hover the face and rim catch the light together. Reduced-transparency and increased-contrast modes keep opaque controls.
