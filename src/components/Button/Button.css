@@ -7,6 +7,7 @@
 }
 
 .lk-btn__inner {
+  box-sizing: border-box; /* padding stays inside the pill even outside .lk-root */
   display: flex;
   align-items: center;
   justify-content: center;

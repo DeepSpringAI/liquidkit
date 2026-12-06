@@ -128,4 +128,4 @@ tarball contents. Published versions are permanent — never reuse a version num
 
 ## Theme readability
 
-Every palette must pass `src/styles/themes.test.ts` in light and dark (contrast floors for body, secondary, faint, accent, status and button text; near-neutral page background). If a palette fails, fix the palette values; do not lower the floors. Faint text (`--lk-fg-subtle`) is still text: it is used for captions, chart labels and placeholders.
+Every palette must pass `src/styles/themes.test.ts` in light and dark (contrast floors for body, secondary, faint, accent, status and button text; near-neutral page background; white light-mode glass that lifts off the page). If a palette fails, fix the palette values; do not lower the floors. Faint text (`--lk-fg-subtle`) is still text: it is used for captions, chart labels and placeholders.

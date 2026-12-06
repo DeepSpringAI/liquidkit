@@ -25,7 +25,13 @@ const TEXT_FLOORS: Record<string, number> = {
 }
 const BUTTON_TEXT_FLOOR = 4.5 // --lk-accent-fg on --lk-accent
 /** OKLCH chroma of the page background: above this a page reads as a colour wash. */
-const MAX_BG_CHROMA = { light: 0.025, dark: 0.045 }
+const MAX_BG_CHROMA = { light: 0.016, dark: 0.045 }
+/**
+ * Light glass cards must read as lighter, near-white sheets on the page, as in
+ * the default theme (1.08:1, chroma 0.005). Palette-tinted cards on a page of
+ * the same hue blended into it (Amber 1.02, Glacier 1.02).
+ */
+const LIGHT_CARD = { minLift: 1.06, maxChroma: 0.012 }
 
 type Decls = Record<string, string>
 type Rgba = [number, number, number, number]
@@ -161,6 +167,21 @@ describe('theme readability', () => {
       it('keeps the page background close to neutral', () => {
         expect(+chroma(t('bg')).toFixed(3)).toBeLessThanOrEqual(MAX_BG_CHROMA[mode])
       })
+
+      if (mode === 'light') {
+        it('keeps glass cards white enough to stand off the page', () => {
+          for (const token of ['glass-tint', 'glass-tint-strong']) {
+            const card = over(t(token), t('bg'))
+            expect(
+              +contrast(card, t('bg')).toFixed(3),
+              `--lk-${token} lift`,
+            ).toBeGreaterThanOrEqual(LIGHT_CARD.minLift)
+            expect(+chroma(card).toFixed(3), `--lk-${token} chroma`).toBeLessThanOrEqual(
+              LIGHT_CARD.maxChroma,
+            )
+          }
+        })
+      }
     })
   }
 })
