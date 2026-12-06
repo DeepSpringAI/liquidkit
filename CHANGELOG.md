@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.15
+
+- Make the Safari and Firefox lens bend content behind detached overlays and floating bars. WebKit ignores an SVG filter on any element that contains a scrolling container, and it resolves user-space filter coordinates against that scroller. The lens now filters the largest elements under the glass that hold no scroller or fixed layer, places its map in element-relative fractions, and normalizes the displacement so Safari, Firefox and Chromium bend by the same 22 CSS pixels.
+
 ## 0.5.1-deepspring.14
 
 - Detached overlays can refract a marked application backdrop in Safari and Firefox. Reuse the scrolling lens map and keep independent filters for overlapping panels.
