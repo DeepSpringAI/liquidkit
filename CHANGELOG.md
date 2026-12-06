@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.4
+
+- Buttons distinguish primary actions, pressed toggles, keyboard focus and disabled controls using the active palette. Rounded shadows and pointer reflection remain on enabled glass buttons.
+
 ### DeepSpring 0.5.1-deepspring.3
 
 - Modal panels use an opaque theme background so underlying content stays outside the dialog. The scrim, rounded edge and exterior shadow remain.

@@ -98,6 +98,50 @@
   outline-offset: 2px;
 }
 
+/* Primary actions and pressed toggles share the palette's foreground/fill pair.
+   Keep the fill on the glass tint so the rim reflection still sits above it. */
+.lk-btn--accent,
+.lk-btn[aria-pressed='true'] {
+  --lk-btn-fill: var(--lk-accent);
+  color: var(--lk-accent-fg);
+}
+.lk-btn.lk-btn--accent > .lk-glass__tint,
+.lk-btn.lk-glass[aria-pressed='true'] > .lk-glass__tint,
+.lk-btn.lk-glass:disabled > .lk-glass__tint {
+  background: var(--lk-btn-fill);
+}
+/* The default system blue needs a deeper fill behind its white label. */
+:root:not([data-palette]) .lk-btn--accent,
+:root:not([data-palette]) .lk-btn[aria-pressed='true'] {
+  --lk-btn-fill: color-mix(in srgb, var(--lk-accent) 85%, black);
+}
+.lk-btn--ghost[aria-pressed='true'] {
+  background: var(--lk-btn-fill);
+}
+.lk-btn > .lk-glass__bevel {
+  border-color: color-mix(in srgb, var(--lk-fg) 22%, transparent);
+}
+@media (hover: hover) {
+  .lk-btn--glass:not(:disabled):hover:not([aria-pressed='true']) > .lk-glass__tint {
+    background: color-mix(in srgb, var(--lk-fg) 8%, var(--lk-bg-elev));
+  }
+  :root:not([data-palette]) .lk-btn--accent:hover,
+  :root:not([data-palette]) .lk-btn[aria-pressed='true']:hover {
+    --lk-btn-fill: color-mix(in srgb, var(--lk-accent) 74%, black);
+  }
+  .lk-btn--accent:hover,
+  .lk-btn[aria-pressed='true']:hover {
+    --lk-btn-fill: color-mix(in srgb, var(--lk-accent) 88%, var(--lk-fg));
+  }
+}
+.lk-btn:focus-visible {
+  outline: 2px solid var(--lk-accent);
+  outline-offset: 3px;
+}
+.lk-btn:active:not(:disabled) > .lk-glass__bevel {
+  border-color: currentColor;
+}
+
 /* chromatic glow — clipped to the button so it stays inside the border */
 .lk-btn--glow {
   overflow: hidden;
@@ -146,7 +190,12 @@
   }
 }
 
+.lk-btn.lk-glass:disabled > .lk-glass__tint {
+  background: var(--lk-bg);
+}
 .lk-btn:disabled {
-  opacity: 0.5;
+  color: var(--lk-fg-muted);
+  box-shadow: none;
+  opacity: 0.65;
   pointer-events: none;
 }
