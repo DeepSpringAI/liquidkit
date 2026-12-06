@@ -113,6 +113,7 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
 
   return (
     <LiquidGlass
+      edgeLens
       ref={ref as never}
       pill
       tint={tint}

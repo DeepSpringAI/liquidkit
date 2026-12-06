@@ -79,6 +79,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(
 
   return (
     <LiquidGlass
+      edgeLens
       ref={ref as never}
       pill={floating}
       radius={floating ? undefined : 0}

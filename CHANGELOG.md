@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.8
+
+- Restore neutral surface colors. Floating bars use a narrow, backdrop-sampling optical rim in Chromium with a frosted fallback.
+
 ### DeepSpring 0.5.1-deepspring.7
 
 - Cards, sidebars, grouped lists and regular glass surfaces pick up the active palette along their rounded edge and tint.
