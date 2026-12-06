@@ -1,8 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { attachSourceLens } from './sourceLens'
 
 // Red and green encode the direction to sample the backdrop. Blue blends the
 // narrow lens into the frosted center. Generate once per size, never on scroll.
-function roundedLensMap(width: number, height: number, cornerRadius: number) {
+function roundedLensMap(
+  width: number,
+  height: number,
+  cornerRadius: number,
+  neutralOutside: boolean,
+) {
   const scale = Math.min(1, 900 / width, 300 / height)
   const canvas = document.createElement('canvas')
   canvas.width = Math.max(1, Math.round(width * scale))
@@ -20,14 +26,14 @@ function roundedLensMap(width: number, height: number, cornerRadius: number) {
       const dy = Math.abs(py) - height / 2 + radius
       const length = Math.hypot(Math.max(dx, 0), Math.max(dy, 0))
       const depth = radius - length - Math.min(0, Math.max(dx, dy))
-      const edge = Math.max(0, Math.min(1, 1 - depth / rim))
+      const edge = neutralOutside && depth < 0 ? 0 : Math.max(0, Math.min(1, 1 - depth / rim))
       const nx = length ? Math.max(dx, 0) / length : Number(dx >= dy)
       const ny = length ? Math.max(dy, 0) / length : Number(dy > dx)
       const offset = (y * canvas.width + x) * 4
       pixels.data[offset] = 128 - 126 * Math.sign(px) * nx * edge * edge
       pixels.data[offset + 1] = 128 - 126 * Math.sign(py) * ny * edge * edge
       pixels.data[offset + 2] = 255 * Math.min(1, edge * 2.5)
-      pixels.data[offset + 3] = 255
+      pixels.data[offset + 3] = neutralOutside ? pixels.data[offset + 2] : 255
     }
   }
   context.putImageData(pixels, 0, 0)
@@ -38,23 +44,27 @@ export function EdgeLens({ radius, frost }: { radius: number; frost: string }) {
   const id = 'lk-edge-' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const surface = useRef<HTMLSpanElement>(null)
   const [map, setMap] = useState('')
+  const [sourceMode, setSourceMode] = useState(false)
   useEffect(() => {
     const node = surface.current
-    // SVG backdrop filters are reliable in Chromium. Other engines keep the
-    // regular material until their rendering path can be verified.
-    if (!node || !/Chrome\/|Chromium\//.test(navigator.userAgent) || !window.ResizeObserver) return
+    if (!node || !window.ResizeObserver) return
+    const chromium = /Chrome\/|Chromium\//.test(navigator.userAgent)
+    const webkit =
+      !chromium && /AppleWebKit/.test(navigator.userAgent) && !!node.closest('[data-lk-lens-scope]')
+    if (!chromium && !webkit) return
+    setSourceMode(webkit)
     const preferences = window.matchMedia(
       '(prefers-reduced-transparency: reduce), (prefers-contrast: more), (prefers-reduced-motion: reduce)',
     )
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
       if (!preferences.matches && width > 0 && height > 0)
-        setMap(roundedLensMap(width, height, radius))
+        setMap(roundedLensMap(width, height, radius, webkit))
     })
     const sync = () => {
       observer.disconnect()
       setMap('')
-      if (!preferences.matches) observer.observe(node)
+      if (!preferences.matches) observer.observe(node.parentElement ?? node)
     }
     sync()
     preferences.addEventListener('change', sync)
@@ -63,15 +73,22 @@ export function EdgeLens({ radius, frost }: { radius: number; frost: string }) {
       preferences.removeEventListener('change', sync)
     }
   }, [radius])
-  const filter = map ? 'url(#' + id + ')' : frost
+  useEffect(() => {
+    if (sourceMode && map && surface.current) return attachSourceLens(surface.current, id, map)
+  }, [sourceMode, id, map])
+  const filter = map && !sourceMode ? 'url(#' + id + ')' : frost
   return (
     <span
       ref={surface}
       aria-hidden="true"
       className="lk-glass__refraction"
-      style={{ backdropFilter: filter, WebkitBackdropFilter: filter }}
+      style={
+        sourceMode && map
+          ? { inset: 5, backdropFilter: frost, WebkitBackdropFilter: frost }
+          : { backdropFilter: filter, WebkitBackdropFilter: filter }
+      }
     >
-      {map && (
+      {map && !sourceMode && (
         <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
           <defs>
             <filter

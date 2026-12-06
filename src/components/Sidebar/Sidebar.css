@@ -1,3 +1,7 @@
+.lk-sidebar {
+  outline: 1px solid var(--lk-separator);
+  outline-offset: -1px;
+}
 .lk-sidebar .lk-glass__content {
   display: flex;
   flex-direction: column;

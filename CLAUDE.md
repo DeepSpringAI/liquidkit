@@ -13,7 +13,7 @@ theming system (palettes × light/dark), and page templates.
 > `bezel` and `glass` remain as accepted-but-ignored props for one deprecation cycle. Don't
 > reintroduce them.
 
-The DeepSpring fork supports `edgeLens` on floating bars. On Chromium at the high effects tier, it bends the live backdrop near the rim. Other tiers, browsers and reduced-effects preferences use the standard material. The map updates on resize. Keep the effect off ordinary cards and buttons.
+The DeepSpring fork supports `edgeLens` on floating bars. On Chromium at the high effects tier, it bends the live backdrop near the rim. Safari uses the same map on explicitly marked content in the scrolling area. Preserve standard frost elsewhere and for reduced effects. The map updates on resize. Keep the effect off ordinary cards and buttons.
 
 - Published to npm as the **scoped** package `@hamidrezazargham/liquidkit` (the bare name
   `liquidkit` is owned by someone else — never rename to it).

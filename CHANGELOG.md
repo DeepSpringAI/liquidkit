@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.9
+
+- Safari can refract explicitly marked scrolling content behind a floating bar. The sidebar uses the existing theme separator along its edge.
+
 ## [Unreleased]
 
 ### DeepSpring 0.5.1-deepspring.8
