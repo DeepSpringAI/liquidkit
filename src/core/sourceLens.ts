@@ -1,8 +1,18 @@
-// WebKit supports displacement on the painted content itself. Limit the filter
-// to explicitly marked content crossing a bar in the same scroll area.
-export function attachSourceLens(surface: HTMLElement, id: string, map: string) {
+// A scrolling toolbar samples marked content in its own scope. A detached
+// overlay samples the application surface behind it, never its own controls.
+export function lensSources(surface: HTMLElement): HTMLElement[] {
   const scope = surface.closest('[data-lk-lens-scope]')
-  if (!scope) return () => {}
+  if (scope) return Array.from(scope.querySelectorAll<HTMLElement>('[data-lk-lens-source]'))
+  return Array.from(
+    surface.ownerDocument.querySelectorAll<HTMLElement>('[data-lk-lens-backdrop]'),
+  ).filter((node) => !node.contains(surface) && !surface.contains(node))
+}
+
+// Multiple open overlays can sample the same source. Remove only the filter
+// owned by the closing overlay and leave application-owned filters alone.
+const sourceFilters = new WeakMap<HTMLElement, Set<string>>()
+
+export function attachSourceLens(surface: HTMLElement, id: string, map: string) {
   const namespace = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(namespace, 'svg')
   svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none'
@@ -14,11 +24,13 @@ export function attachSourceLens(surface: HTMLElement, id: string, map: string) 
   function detach(node: HTMLElement) {
     const state = active.get(node)
     if (!state) return
-    if (
-      node.style.filter === 'url("#' + state.filter.id + '")' ||
-      node.style.filter === 'url(#' + state.filter.id + ')'
-    )
-      node.style.removeProperty('filter')
+    const filters = sourceFilters.get(node)
+    if (filters) {
+      const previous = Array.from(filters).join(' ')
+      filters.delete('url("#' + state.filter.id + '")')
+      if (node.style.filter === previous) node.style.filter = Array.from(filters).join(' ')
+      if (!filters.size) sourceFilters.delete(node)
+    }
     state.filter.remove()
     active.delete(node)
   }
@@ -26,7 +38,7 @@ export function attachSourceLens(surface: HTMLElement, id: string, map: string) 
     frame = 0
     const bar = (surface.parentElement ?? surface).getBoundingClientRect()
     const seen = new Set<HTMLElement>()
-    for (const node of scope!.querySelectorAll<HTMLElement>('[data-lk-lens-source]')) {
+    for (const node of lensSources(surface)) {
       const box = node.getBoundingClientRect()
       if (
         box.bottom <= bar.top ||
@@ -37,7 +49,13 @@ export function attachSourceLens(surface: HTMLElement, id: string, map: string) 
         continue
       let state = active.get(node)
       if (!state) {
-        if (node.style.filter || getComputedStyle(node).filter !== 'none') continue
+        const filters = sourceFilters.get(node) ?? new Set<string>()
+        if (
+          filters.size
+            ? node.style.filter !== Array.from(filters).join(' ')
+            : node.style.filter || getComputedStyle(node).filter !== 'none'
+        )
+          continue
         const filter = document.createElementNS(namespace, 'filter')
         filter.id = id + '-source-' + sequence++
         filter.setAttribute('color-interpolation-filters', 'sRGB')
@@ -76,7 +94,9 @@ export function attachSourceLens(surface: HTMLElement, id: string, map: string) 
         combine.setAttribute('k3', '1')
         filter.append(flood, image, composite, bend, rim, rest, combine)
         svg.append(filter)
-        node.style.filter = 'url(#' + filter.id + ')'
+        filters.add('url("#' + filter.id + '")')
+        sourceFilters.set(node, filters)
+        node.style.filter = Array.from(filters).join(' ')
         state = { filter, image }
         active.set(node, state)
       }
@@ -93,11 +113,15 @@ export function attachSourceLens(surface: HTMLElement, id: string, map: string) 
   }
   document.addEventListener('scroll', schedule, true)
   const observer = new ResizeObserver(schedule)
-  observer.observe(scope)
-  for (const node of scope.querySelectorAll('[data-lk-lens-source]')) observer.observe(node)
+  observer.observe(surface.parentElement ?? surface)
+  for (const node of lensSources(surface)) observer.observe(node)
+  window.addEventListener('resize', schedule)
+  document.addEventListener('animationend', schedule, true)
   schedule()
   return () => {
     document.removeEventListener('scroll', schedule, true)
+    window.removeEventListener('resize', schedule)
+    document.removeEventListener('animationend', schedule, true)
     observer.disconnect()
     cancelAnimationFrame(frame)
     for (const node of active.keys()) detach(node)
