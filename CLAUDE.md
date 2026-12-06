@@ -13,7 +13,7 @@ theming system (palettes × light/dark), and page templates.
 > `bezel` and `glass` remain as accepted-but-ignored props for one deprecation cycle. Don't
 > reintroduce them.
 
-The DeepSpring fork supports `edgeLens` on floating bars. On Chromium at the high effects tier, it bends the live backdrop near the rim. Safari uses the same map on explicitly marked content in the scrolling area. Preserve standard frost elsewhere and for reduced effects. The map updates on resize. Keep the effect off ordinary cards and buttons.
+The DeepSpring fork supports `edgeLens` on floating bars and overlays. On Chromium at the high effects tier, it bends the live backdrop near the rim. Safari and Firefox apply the same map to marked content behind the glass (`src/core/sourceLens.ts`): filter only elements that contain no scrolling container, position primitives in `objectBoundingBox` fractions, and verify in real Safari, because Playwright WebKit does not reproduce iOS scroll compositing. Preserve standard frost elsewhere and for reduced effects. The map updates on resize. Keep the effect off ordinary cards and buttons.
 
 - Published to npm as the **scoped** package `@hamidrezazargham/liquidkit` (the bare name
   `liquidkit` is owned by someone else — never rename to it).
