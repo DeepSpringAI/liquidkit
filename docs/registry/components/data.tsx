@@ -22,6 +22,7 @@ import {
   MoonIcon,
   SparkleIcon,
   SendIcon,
+  EmptyState,
 } from '@hamidrezazargham/liquidkit'
 import type { TableSort } from '@hamidrezazargham/liquidkit'
 import type { ComponentDoc } from '../types'
@@ -1115,6 +1116,80 @@ export const codeBlockDoc: ComponentDoc = {
       type: 'boolean',
       default: 'false',
       description: 'Drop the header bar; the copy button then floats over the code on hover.',
+    },
+  ],
+}
+
+/* ------------------------------------------------------------ EmptyState */
+const inboxArt = (
+  <svg viewBox="0 0 84 84" fill="none">
+    <rect x="12" y="22" width="60" height="44" rx="8" stroke="currentColor" strokeWidth="3" />
+    <path
+      d="M12 46h18l4 8h16l4-8h18"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinejoin="round"
+    />
+    <circle cx="62" cy="22" r="9" fill="var(--lk-accent)" />
+  </svg>
+)
+
+export const emptyStateDoc: ComponentDoc = {
+  slug: 'empty-state',
+  name: 'EmptyState',
+  category: 'Data Display',
+  summary:
+    'A page or list with nothing to show yet: an illustration on a glass disc, what is missing, and what comes next.',
+  importLine: "import { EmptyState } from '@hamidrezazargham/liquidkit'",
+  examples: [
+    {
+      title: 'Empty page',
+      demo: (
+        <EmptyState
+          illustration={inboxArt}
+          title="No messages yet"
+          description="New messages will appear here as soon as they arrive."
+          actions={<Button variant="accent">Compose</Button>}
+        />
+      ),
+      code: `<EmptyState
+  illustration={<InboxArt />}
+  title="No messages yet"
+  description="New messages will appear here as soon as they arrive."
+  actions={<Button variant="accent">Compose</Button>}
+/>`,
+    },
+    {
+      title: 'No results',
+      demo: <EmptyState size="sm" title="No matches" description="Try a different word." />,
+      code: `<EmptyState size="sm" title="No matches" description="Try a different word." />`,
+    },
+  ],
+  props: [
+    { name: 'title', type: 'ReactNode', description: 'What is missing, in a few words.' },
+    {
+      name: 'description',
+      type: 'ReactNode',
+      description: 'What will appear here, or what to do next.',
+    },
+    {
+      name: 'illustration',
+      type: 'ReactNode',
+      description:
+        'Artwork on a glass disc (size lg only). Draw it in currentColor and var(--lk-accent) so it follows the theme.',
+    },
+    { name: 'actions', type: 'ReactNode', description: 'Buttons under the description.' },
+    {
+      name: 'size',
+      type: "'sm' | 'lg'",
+      default: "'lg'",
+      description: 'Whole page, or a quiet line for a list.',
+    },
+    {
+      name: 'headingLevel',
+      type: '2 | 3 | 4',
+      default: '2',
+      description: 'Heading level of the title.',
     },
   ],
 }

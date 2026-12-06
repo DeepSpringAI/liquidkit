@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.19
+
+- New `EmptyState` for a page or list with nothing to show yet. Size `lg` puts an illustration on a glass disc over a soft glow in the theme's accent, with a title, description and optional actions; it rises in once and is static after that, so it costs nothing on older phones. Size `sm` is a quiet title and line for an empty list or a search with no results. The illustration is decorative (hidden from screen readers) and should be drawn in `currentColor` and `var(--lk-accent)` so it follows the theme. Added because TheMachine's empty pages were a bare sentence, each styled by hand.
+
 ## 0.5.1-deepspring.18
 
 - Light palettes keep white glass, as the default theme does. Their cards were tinted in the page's own hue, so they barely lifted off the page (Amber 1.02:1, Glacier 1.02:1, against 1.08:1 for default) and Glacier light still read as one cyan wash after 0.5.1-deepspring.17. `--lk-glass-tint` and `--lk-glass-tint-strong` are now white at 45% and 62% in every light palette, and light pages are closer to neutral (OKLCH chroma at most 0.016). The palette shows in the page hue, the accent and dark mode. `themes.test.ts` now requires light cards to lift at least 1.06:1 off the page with chroma at most 0.012.

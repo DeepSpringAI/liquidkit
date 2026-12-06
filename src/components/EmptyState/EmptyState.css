@@ -1,0 +1,124 @@
+.lk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.lk-empty--lg {
+  gap: 10px;
+  max-width: 30rem;
+  padding: 32px 20px;
+}
+
+.lk-empty--sm {
+  gap: 6px;
+  max-width: 26rem;
+  padding: 28px 16px;
+}
+
+/* The artwork: a glass disc over a soft glow in the theme's accent. Static, so it
+   costs nothing after the first paint on older phones; it rises in once. */
+.lk-empty__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 216px;
+  height: 216px;
+  margin-bottom: 8px;
+  animation: lk-empty-rise 520ms var(--lk-ease-out) both;
+}
+
+.lk-empty__halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--lk-accent) 30%, transparent),
+    color-mix(in srgb, var(--lk-accent) 10%, transparent) 64%,
+    transparent
+  );
+}
+
+.lk-empty__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  color: var(--lk-fg-muted);
+}
+
+/* The artwork's own box: LiquidGlass wraps children in an inline content layer, so an SVG sized
+   in percent there measured 0 by 0. */
+.lk-empty__glyph {
+  display: block;
+  width: 104px;
+  height: 104px;
+}
+
+.lk-empty__glyph > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lk-empty__title {
+  margin: 0;
+  color: var(--lk-fg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lk-empty--lg .lk-empty__title {
+  font-size: 22px;
+}
+
+.lk-empty--sm .lk-empty__title {
+  font-size: 15px;
+}
+
+.lk-empty__description {
+  margin: 0;
+  color: var(--lk-fg-muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.lk-empty--lg .lk-empty__description {
+  font-size: 15px;
+}
+
+.lk-empty--sm .lk-empty__description {
+  font-size: 13px;
+}
+
+.lk-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@keyframes lk-empty-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-empty__art {
+    animation: none;
+  }
+}

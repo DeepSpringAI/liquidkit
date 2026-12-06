@@ -28,6 +28,7 @@ import {
   tableDoc,
   tileDoc,
   codeBlockDoc,
+  emptyStateDoc,
 } from './components/data'
 import {
   dockDoc,
@@ -81,6 +82,7 @@ export const componentDocs: ComponentDoc[] = [
   tableDoc,
   tileDoc,
   codeBlockDoc,
+  emptyStateDoc,
   // Navigation
   tabBarDoc,
   navigationBarDoc,
