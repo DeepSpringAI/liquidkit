@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.18
+
+- Light palettes keep white glass, as the default theme does. Their cards were tinted in the page's own hue, so they barely lifted off the page (Amber 1.02:1, Glacier 1.02:1, against 1.08:1 for default) and Glacier light still read as one cyan wash after 0.5.1-deepspring.17. `--lk-glass-tint` and `--lk-glass-tint-strong` are now white at 45% and 62% in every light palette, and light pages are closer to neutral (OKLCH chroma at most 0.016). The palette shows in the page hue, the accent and dark mode. `themes.test.ts` now requires light cards to lift at least 1.06:1 off the page with chroma at most 0.012.
+- `Button` keeps its padding inside the pill when it is rendered outside `.lk-root` (`box-sizing: border-box` on the inner row).
+
 ## 0.5.1-deepspring.17
 
 - Every theme, light and dark, now passes one readability test (`src/styles/themes.test.ts`). Text colours are measured against both page surfaces after compositing: body text at least 12:1, secondary text 6:1, faint captions and placeholders 4.5:1, accent links and status text 4.5:1, button text on the accent 4.5:1. The page background must stay near neutral (OKLCH chroma at most 0.025 light, 0.045 dark). A palette that cannot meet these is fixed here, not in the app.
