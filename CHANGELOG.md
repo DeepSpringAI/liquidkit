@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.14
+
+- Detached overlays can refract a marked application backdrop in Safari and Firefox. Reuse the scrolling lens map and keep independent filters for overlapping panels.
+
 ## 0.5.1-deepspring.13
 
 - Release the spring entrance compositing layer after animation so a toast can sample the actual page beneath it.

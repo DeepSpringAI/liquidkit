@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { attachSourceLens } from './sourceLens'
+import { attachSourceLens, lensSources } from './sourceLens'
 
 // Red and green encode the direction to sample the backdrop. Blue blends the
 // narrow lens into the frosted center. Generate once per size, never on scroll.
@@ -49,17 +49,16 @@ export function EdgeLens({ radius, frost }: { radius: number; frost: string }) {
     const node = surface.current
     if (!node || !window.ResizeObserver) return
     const chromium = /Chrome\/|Chromium\//.test(navigator.userAgent)
-    const webkit =
-      !chromium && /AppleWebKit/.test(navigator.userAgent) && !!node.closest('[data-lk-lens-scope]')
-    if (!chromium && !webkit) return
-    setSourceMode(webkit)
+    const useSource = !chromium && lensSources(node).length > 0
+    if (!chromium && !useSource) return
+    setSourceMode(useSource)
     const preferences = window.matchMedia(
       '(prefers-reduced-transparency: reduce), (prefers-contrast: more), (prefers-reduced-motion: reduce)',
     )
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
       if (!preferences.matches && width > 0 && height > 0)
-        setMap(roundedLensMap(width, height, radius, webkit))
+        setMap(roundedLensMap(width, height, radius, useSource))
     })
     const sync = () => {
       observer.disconnect()
