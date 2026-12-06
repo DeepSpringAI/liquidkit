@@ -21,6 +21,14 @@ export const SettingsIcon = createIcon(
   </>,
   'SettingsIcon',
 )
+export const ClipboardCheckIcon = createIcon(
+  <>
+    <path d="M9 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-3" />
+    <rect x="9" y="3" width="6" height="4" rx="1.5" />
+    <path d="m8.5 13.5 2.5 2.5 4.5-5" />
+  </>,
+  'ClipboardCheckIcon',
+)
 export const GridIcon = createIcon(
   <>
     <rect x="3" y="3" width="7" height="7" rx="1.5" />
