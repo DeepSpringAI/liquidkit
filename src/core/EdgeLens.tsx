@@ -14,11 +14,10 @@ interface LensMap {
   /** Red and green: displacement. Outside Chromium, alpha marks the rim. */
   map: string
   /**
-   * Where the surface is frosted, in alpha only. Chromium's filter and the CSS
-   * mask in Safari and Firefox both read it. Colour channels are unsafe for
+   * Chromium's center weight, in alpha only. Colour channels are unsafe for
    * weights: Chrome converts filter images to a wide-gamut display's colour
-   * space, which turned a zero blue rim weight into about 15% and let the
-   * sharp page show through the frost.
+   * space, which turned a zero blue weight into about 15% and let the sharp
+   * page show through the frost.
    */
   mask: string
 }
@@ -111,18 +110,6 @@ export function EdgeLens({ radius, frost }: { radius: number; frost: string }) {
   if (map && !sourceMode) {
     const filter = 'url(#' + id + ')'
     style = { backdropFilter: filter, WebkitBackdropFilter: filter }
-  } else if (sourceMode && lens) {
-    // The bent content shows through the rim; frost fades in exactly where
-    // Chromium's filter fades from the lens to its blurred center.
-    const mask = 'url("' + lens.mask + '")'
-    style = {
-      backdropFilter: LENS_FROST,
-      WebkitBackdropFilter: LENS_FROST,
-      maskImage: mask,
-      WebkitMaskImage: mask,
-      maskSize: '100% 100%',
-      WebkitMaskSize: '100% 100%',
-    }
   } else {
     const blur = optical && frost !== 'none' ? LENS_FROST : frost
     style = { backdropFilter: blur, WebkitBackdropFilter: blur }
@@ -144,19 +131,21 @@ export function EdgeLens({ radius, frost }: { radius: number; frost: string }) {
               {/* Weights come from alpha: a display-gamut conversion of the
                   image can shift its colour channels, but never its alpha. */}
               <feImage href={lens.mask} preserveAspectRatio="none" result="frostMask" />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="map"
-                scale="22"
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="bent"
-              />
               <feGaussianBlur
                 in="SourceGraphic"
                 stdDeviation={LENS_BLUR}
                 edgeMode="duplicate"
                 result="frost"
+              />
+              {/* The rim bends the frosted image, not the sharp page, so the
+                  edge reads as the same material as the center. */}
+              <feDisplacementMap
+                in="frost"
+                in2="map"
+                scale="22"
+                xChannelSelector="R"
+                yChannelSelector="G"
+                result="bent"
               />
               <feComposite in="frost" in2="frostMask" operator="in" result="center" />
               <feComposite in="bent" in2="frostMask" operator="out" result="edge" />

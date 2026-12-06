@@ -56,13 +56,21 @@
     opacity: 1;
   }
 }
+/* A glass surface must never fade its own opacity. Opacity below 1 makes an
+   element a backdrop root, so the backdrop blur inside it sees nothing behind
+   it until the fade ends: the panel looks clear for half a second, then frosts.
+   The surface moves as a whole and its layers fade one by one. */
 @keyframes lk-pop {
   from {
-    opacity: 0;
     transform: translateY(8px) scale(0.98);
   }
   to {
-    opacity: 1;
     transform: none;
   }
+}
+:where(.lk-modal__panel, .lk-popover__panel, .lk-menu__panel, .lk-select__menu, .lk-spring-in) > * {
+  animation-name: lk-fade;
+  animation-duration: inherit;
+  animation-timing-function: inherit;
+  animation-fill-mode: backwards;
 }
