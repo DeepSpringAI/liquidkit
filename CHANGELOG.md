@@ -7,9 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.5.1-deepspring.16
 
-- Make optical glass look the same in Chrome, Safari and Firefox. Chrome took its rim weight from the lens map's blue channel. On a wide-gamut display Chrome converts that image to the display's colour space, so the weight was about 15% across the whole panel and the sharp page showed through the frost. Both the Chromium filter and the new CSS mask in Safari and Firefox now read one alpha-only frost mask. Safari and Firefox also use Chromium's 7 px lens frost, without the material's saturation and brightness, unless the person asks for less transparency, more contrast or less motion.
-- The rim bends the frosted image instead of the sharp page, so the edge reads as the same material as the center. Safari and Firefox frost the whole surface over the bent content.
-- Overlays are frosted from their first frame. Modal, popover, menu, select and toast entrances faded the glass surface's own opacity, which makes it a backdrop root: its blur saw nothing behind it until the fade ended. The surface now moves as a whole and its layers fade.
+- **BREAKING — remove the `edgeLens` rim.** Safari and Firefox cannot bend a backdrop, so the lens ran an SVG filter over the content behind the glass on the main thread. In real Safari, scrolling under a lensed panel fell from 60 to about 1 frame per second; frost alone ran at 56. Chrome's version also leaked unblurred content on wide-gamut displays. Floating bars and overlays now use the material frost, the same in every browser. Remove `edgeLens` from callers and the `data-lk-lens-backdrop`, `data-lk-lens-scope` and `data-lk-lens-source` markers from pages.
+- Overlays are frosted from their first frame. Modal, popover, menu, select and toast entrances faded the glass surface's own opacity, which makes it a backdrop root: its blur saw nothing behind it until the fade ended, so the panel looked clear for half a second. The surface now moves as a whole and its layers fade.
 
 ## 0.5.1-deepspring.15
 

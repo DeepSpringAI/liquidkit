@@ -5,7 +5,6 @@ import { mergeRefs } from '../utils/mergeRefs'
 import { useInView } from '../utils/useInView'
 import { warnDeprecated } from '../utils/deprecate'
 import { useGlassConfig, resolveGlassTier } from './glassConfig'
-import { EdgeLens } from './EdgeLens'
 import './LiquidGlass.css'
 
 export type GlassTint = 'auto' | 'light' | 'dark' | 'clear' | 'accent'
@@ -20,8 +19,6 @@ export interface LiquidGlassProps extends Omit<AllHTMLAttributes<HTMLElement>, '
    * Composes with `tint` (which controls color). Omit to use the base tokens.
    */
   material?: GlassMaterial
-  /** Opt into a neutral refracting rim on floating navigation and toolbars. */
-  edgeLens?: boolean
   /** Corner radius in px. @default 28 */
   radius?: number
   /** Fully rounded (pill / circle). Overrides `radius`. */
@@ -55,7 +52,6 @@ const DEFAULT_RADIUS = 28
 const LiquidGlassInner = forwardRef<HTMLElement, LiquidGlassProps>(function LiquidGlass(
   {
     as: Comp = 'div',
-    edgeLens = false,
     material,
     radius = DEFAULT_RADIUS,
     pill = false,
@@ -128,20 +124,16 @@ const LiquidGlassInner = forwardRef<HTMLElement, LiquidGlassProps>(function Liqu
       style={{ borderRadius: pill ? 999 : radius, ...style }}
       {...rest}
     >
-      {edgeLens && inView && config.performance === 'high' ? (
-        <EdgeLens radius={pill ? 999 : radius} frost={backdrop} />
-      ) : (
-        <span
-          className="lk-glass__refraction"
-          aria-hidden="true"
-          style={
-            {
-              backdropFilter: backdrop,
-              WebkitBackdropFilter: backdrop,
-            } as CSSProperties
-          }
-        />
-      )}
+      <span
+        className="lk-glass__refraction"
+        aria-hidden="true"
+        style={
+          {
+            backdropFilter: backdrop,
+            WebkitBackdropFilter: backdrop,
+          } as CSSProperties
+        }
+      />
       <span className="lk-glass__tint" aria-hidden="true" />
       <span className="lk-glass__bevel" aria-hidden="true" />
       {sheen && <span className="lk-glass__sheen" aria-hidden="true" />}

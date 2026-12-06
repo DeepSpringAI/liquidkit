@@ -52,7 +52,7 @@ export default function App() {
 
 ## 📸 Showcase
 
-**The core — real lensing at the edges, not a flat blur:**
+**The core — frosted glass with tint, bevel and sheen:**
 
 ![The &lt;LiquidGlass&gt; primitive](.github/assets/glass-engine.png)
 
@@ -242,7 +242,7 @@ The glass surface is a plain `backdrop-filter`, supported by every current brows
 
 Anywhere `backdrop-filter` is missing entirely, surfaces fall back to a translucent tinted panel — layouts never break, you just lose the frost.
 
-The DeepSpring fork supports `edgeLens` on floating bars. On Chromium at the high effects tier, it bends the live backdrop near the rim. Safari can bend the painted content beneath the bar when the scroll area has the `data-lk-lens-scope` attribute and the underlying sections have `data-lk-lens-source`. Mark separate, non-nested sections that do not already use CSS filters. Other browsers, lower tiers and reduced-effects preferences use the standard material. The map updates on resize. Keep the effect off ordinary cards and buttons.
+The DeepSpring fork removed its `edgeLens` rim in 0.5.1-deepspring.16. Safari and Firefox could only bend the content behind the glass by running an SVG filter over that content on the main thread: in real Safari, scrolling under a lensed panel fell from 60 to about 1 frame per second. Every surface now uses the material frost, which browsers composite on the GPU.
 
 > **Removed in 0.4.0:** earlier versions ran an SVG `feDisplacementMap` engine to bend the backdrop like a lens. It only rendered in Chromium, cost a GPU pass per surface, and didn't look convincing at real component sizes. The `refraction`, `dispersion`, `bezel` and `glass` props are still accepted (and ignored) for one deprecation cycle.
 

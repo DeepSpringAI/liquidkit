@@ -141,7 +141,6 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         container &&
         createPortal(
           <LiquidGlass
-            edgeLens
             material="regular"
             ref={panelRef as never}
             radius={16}
