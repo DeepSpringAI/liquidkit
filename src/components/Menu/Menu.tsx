@@ -312,7 +312,6 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
         createPortal(
           <>
             <LiquidGlass
-              edgeLens
               material="regular"
               ref={panelRef as never}
               radius={14}
@@ -327,7 +326,6 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
             </LiquidGlass>
             {activeSub?.submenu && (
               <LiquidGlass
-                edgeLens
                 material="regular"
                 ref={subPanelRef as never}
                 radius={14}

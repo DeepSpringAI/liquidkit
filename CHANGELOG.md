@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.16
+
+- **BREAKING — remove the `edgeLens` rim.** Safari and Firefox cannot bend a backdrop, so the lens ran an SVG filter over the content behind the glass on the main thread. In real Safari, scrolling under a lensed panel fell from 60 to about 1 frame per second; frost alone ran at 56. Chrome's version also leaked unblurred content on wide-gamut displays. Floating bars and overlays now use the material frost, the same in every browser. Remove `edgeLens` from callers and the `data-lk-lens-backdrop`, `data-lk-lens-scope` and `data-lk-lens-source` markers from pages.
+- Make the regular material slightly clearer so overlays read as glass over plain pages: 16 px blur with a 52% light or 56% dark veil, down from 24 px and 66%. Thin moves to 14 px and 48% (50% dark) to stay below it.
+- Overlays are frosted from their first frame. Modal, popover, menu, select and toast entrances faded the glass surface's own opacity, which makes it a backdrop root: its blur saw nothing behind it until the fade ended, so the panel looked clear for half a second. The surface now moves as a whole and its layers fade.
+
 ## 0.5.1-deepspring.15
 
 - Make the Safari and Firefox lens bend content behind detached overlays and floating bars. WebKit ignores an SVG filter on any element that contains a scrolling container, and it resolves user-space filter coordinates against that scroller. The lens now filters the largest elements under the glass that hold no scroller or fixed layer, places its map in element-relative fractions, and normalizes the displacement so Safari, Firefox and Chromium bend by the same 22 CSS pixels.

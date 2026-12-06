@@ -47,15 +47,17 @@
   --lk-separator-opaque: #c6c6c8;
 
   /* ---- Liquid Glass material recipes (light) ---- */
-  /* `material` on <LiquidGlass> picks one of these blur + auto-tint pairs. */
+  /* `material` on <LiquidGlass> picks one of these blur + auto-tint pairs.
+     Regular (overlays and floating bars) was made slightly clearer on
+     6 Dec 2026 so panels read as glass over plain pages; thin stays below it. */
   --lk-mat-ultrathin-blur: 12px;
-  --lk-mat-thin-blur: 18px;
-  --lk-mat-regular-blur: 24px;
+  --lk-mat-thin-blur: 14px;
+  --lk-mat-regular-blur: 16px;
   --lk-mat-thick-blur: 34px;
   --lk-mat-clear-blur: 6px;
   --lk-mat-ultrathin-tint: rgba(255, 255, 255, 0.44);
-  --lk-mat-thin-tint: rgba(255, 255, 255, 0.55);
-  --lk-mat-regular-tint: rgba(255, 255, 255, 0.66);
+  --lk-mat-thin-tint: rgba(255, 255, 255, 0.48);
+  --lk-mat-regular-tint: rgba(255, 255, 255, 0.52);
   --lk-mat-thick-tint: rgba(255, 255, 255, 0.78);
 }
 
@@ -146,8 +148,8 @@
   --lk-separator-opaque: #38383a;
 
   --lk-mat-ultrathin-tint: rgba(30, 30, 33, 0.44);
-  --lk-mat-thin-tint: rgba(30, 30, 33, 0.55);
-  --lk-mat-regular-tint: rgba(28, 28, 30, 0.66);
+  --lk-mat-thin-tint: rgba(30, 30, 33, 0.5);
+  --lk-mat-regular-tint: rgba(28, 28, 30, 0.56);
   --lk-mat-thick-tint: rgba(24, 24, 26, 0.8);
 }
 
@@ -187,8 +189,8 @@
     --lk-separator-opaque: #38383a;
 
     --lk-mat-ultrathin-tint: rgba(30, 30, 33, 0.44);
-    --lk-mat-thin-tint: rgba(30, 30, 33, 0.55);
-    --lk-mat-regular-tint: rgba(28, 28, 30, 0.66);
+    --lk-mat-thin-tint: rgba(30, 30, 33, 0.5);
+    --lk-mat-regular-tint: rgba(28, 28, 30, 0.56);
     --lk-mat-thick-tint: rgba(24, 24, 26, 0.8);
   }
 }
