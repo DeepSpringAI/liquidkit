@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.17
+
+- Every theme, light and dark, now passes one readability test (`src/styles/themes.test.ts`). Text colours are measured against both page surfaces after compositing: body text at least 12:1, secondary text 6:1, faint captions and placeholders 4.5:1, accent links and status text 4.5:1, button text on the accent 4.5:1. The page background must stay near neutral (OKLCH chroma at most 0.025 light, 0.045 dark). A palette that cannot meet these is fixed here, not in the app.
+- Secondary and faint text are darker in light mode (74% and 64% of the text colour, from 62% and 42%) and faint text is brighter in dark mode (54%, from 40%). Faint text is used for captions, chart labels and placeholders and was 2.2 to 3.6:1.
+- Light-mode status colours are darker so they read as text: success `#11733a`, warning `#9a5400`, danger `#c32b33` (were 2.1 to 3.3:1).
+- Default accent: light uses `#0062d6` instead of iOS systemBlue `#007aff`, which gave white button text 4.0:1. Dark keeps `#0a84ff` with dark text `#00142e`, as the other dark palettes do; white on it was 3.6:1.
+- Glacier light is no longer a cyan wash: near-neutral page `#e1eff2`, dark teal text `#03222a` (was `#014f61` at 7.5:1), accent `#006874`, lighter glass tints.
+- Indigo dark page is `#080b18` instead of the saturated `#00002a`. Amber light accent is `#a8452f` so it reads as link text.
+
 ## 0.5.1-deepspring.16
 
 - **BREAKING — remove the `edgeLens` rim.** Safari and Firefox cannot bend a backdrop, so the lens ran an SVG filter over the content behind the glass on the main thread. In real Safari, scrolling under a lensed panel fell from 60 to about 1 frame per second; frost alone ran at 56. Chrome's version also leaked unblurred content on wide-gamut displays. Floating bars and overlays now use the material frost, the same in every browser. Remove `edgeLens` from callers and the `data-lk-lens-backdrop`, `data-lk-lens-scope` and `data-lk-lens-source` markers from pages.

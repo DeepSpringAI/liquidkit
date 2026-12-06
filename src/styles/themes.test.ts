@@ -1,0 +1,185 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { themePresets } from '../index'
+
+/**
+ * Every theme, light and dark, must be comfortable to read: on a cheap phone, in
+ * sunlight, for a whole working day. These floors are WCAG 2.2 contrast ratios
+ * (AA is 4.5 for normal text), measured against both page surfaces
+ * (`--lk-bg` and `--lk-bg-elev`). Translucent text colours are composited onto
+ * the surface first, as the browser does.
+ *
+ * A palette that cannot meet them is wrong in the kit, not in the app using it:
+ * fix the palette here. Added 6 December 2026 after Glacier light shipped with
+ * 3.4:1 secondary text and a saturated cyan page.
+ */
+const TEXT_FLOORS: Record<string, number> = {
+  fg: 12,
+  'fg-muted': 6,
+  'fg-subtle': 4.5, // used for captions, chart labels and placeholders: still text
+  accent: 4.5, // links, selected labels
+  success: 4.5, // badges and stat-tile deltas render these as text
+  warning: 4.5,
+  danger: 4.5,
+}
+const BUTTON_TEXT_FLOOR = 4.5 // --lk-accent-fg on --lk-accent
+/** OKLCH chroma of the page background: above this a page reads as a colour wash. */
+const MAX_BG_CHROMA = { light: 0.025, dark: 0.045 }
+
+type Decls = Record<string, string>
+type Rgba = [number, number, number, number]
+
+const STYLES = __dirname
+const read = (file: string) =>
+  readFileSync(join(STYLES, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+
+/** Flat `selector { decls }` blocks; an `@media` wrapper is kept as a selector prefix. */
+function blocks(css: string): { selector: string; decls: Decls }[] {
+  const out: { selector: string; decls: Decls }[] = []
+  const stack: string[] = []
+  let buf = ''
+  for (const ch of css) {
+    if (ch === '{') {
+      stack.push(buf.trim().replace(/\s+/g, ' '))
+      buf = ''
+    } else if (ch === '}') {
+      const selector = stack.pop() ?? ''
+      if (buf.includes(':') && !selector.startsWith('@')) {
+        const decls: Decls = {}
+        for (const d of buf.split(';')) {
+          const i = d.indexOf(':')
+          if (i > 0) decls[d.slice(0, i).trim()] = d.slice(i + 1).trim()
+        }
+        const media = stack.filter((s) => s.startsWith('@')).join(' ')
+        out.push({ selector: media ? `${media} ${selector}` : selector, decls })
+      }
+      buf = ''
+    } else buf += ch
+  }
+  return out
+}
+
+const pick = (file: string, selector: string): Decls =>
+  Object.assign(
+    {},
+    ...blocks(read(file))
+      .filter((b) => b.selector === selector)
+      .map((b) => b.decls),
+  )
+
+const LIGHT_ROOT = [':root', ":root, [data-theme='light']"]
+const light = (file: string): Decls => Object.assign({}, ...LIGHT_ROOT.map((s) => pick(file, s)))
+const osDark = (file: string): Decls =>
+  blocks(read(file)).find((b) => b.selector.startsWith('@media (prefers-color-scheme: dark)'))
+    ?.decls ?? {}
+// Source order matters: system.css loads after tokens.css, and its `:root` block
+// has the same specificity as tokens.css's [data-theme='dark'], so it wins.
+const baseLight = (): Decls => ({ ...light('tokens.css'), ...light('system.css') })
+const baseDark = (): Decls => ({
+  ...light('tokens.css'),
+  ...pick('tokens.css', "[data-theme='dark']"),
+  ...light('system.css'),
+  ...pick('system.css', "[data-theme='dark']"),
+})
+
+/** Every palette and mode, resolved the way the cascade resolves `data-theme` + `data-palette`. */
+function themes(): { name: string; mode: 'light' | 'dark'; tokens: Decls }[] {
+  const list: { name: string; mode: 'light' | 'dark'; tokens: Decls }[] = [
+    { name: 'default', mode: 'light', tokens: baseLight() },
+    { name: 'default', mode: 'dark', tokens: baseDark() },
+  ]
+  for (const { name } of themePresets) {
+    list.push({
+      name,
+      mode: 'light',
+      tokens: { ...baseLight(), ...pick('themes.css', `[data-palette='${name}']`) },
+    })
+    list.push({
+      name,
+      mode: 'dark',
+      tokens: {
+        ...baseDark(),
+        ...pick('themes.css', `[data-palette='${name}']`),
+        ...pick('themes.css', `[data-theme='dark'][data-palette='${name}']`),
+      },
+    })
+  }
+  return list
+}
+
+function parse(value: string | undefined): Rgba {
+  if (!value) throw new Error('missing colour')
+  const v = value.trim()
+  if (/^#[0-9a-f]{6}$/i.test(v))
+    return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16)).concat(1) as Rgba
+  const m = v.match(/^rgba?\(([^)]+)\)$/)
+  if (!m) throw new Error(`unsupported colour ${v}`)
+  const [r, g, b, a = 1] = m[1].split(',').map(Number)
+  return [r, g, b, a]
+}
+const over = (c: Rgba, bg: Rgba): Rgba =>
+  [0, 1, 2].map((i) => c[i] * c[3] + bg[i] * (1 - c[3])).concat(1) as Rgba
+const linear = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+const luminance = (c: Rgba) => 0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2])
+const contrast = (a: Rgba, b: Rgba) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+function chroma(c: Rgba): number {
+  const [r, g, b] = [linear(c[0]), linear(c[1]), linear(c[2])]
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  return Math.hypot(
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  )
+}
+
+describe('theme readability', () => {
+  for (const { name, mode, tokens } of themes()) {
+    const t = (k: string) => parse(tokens[`--lk-${k}`])
+    describe(`${name} ${mode}`, () => {
+      it('keeps every text colour above its contrast floor on both surfaces', () => {
+        for (const [token, floor] of Object.entries(TEXT_FLOORS)) {
+          for (const surface of ['bg', 'bg-elev']) {
+            const ratio = contrast(over(t(token), t(surface)), t(surface))
+            expect(+ratio.toFixed(2), `--lk-${token} on --lk-${surface}`).toBeGreaterThanOrEqual(
+              floor,
+            )
+          }
+        }
+      })
+
+      it('keeps button text readable on the accent', () => {
+        expect(+contrast(t('accent-fg'), t('accent')).toFixed(2)).toBeGreaterThanOrEqual(
+          BUTTON_TEXT_FLOOR,
+        )
+      })
+
+      it('keeps the page background close to neutral', () => {
+        expect(+chroma(t('bg')).toFixed(3)).toBeLessThanOrEqual(MAX_BG_CHROMA[mode])
+      })
+    })
+  }
+})
+
+describe('OS dark mode', () => {
+  // A page with no data-theme follows the OS through @media blocks. They must
+  // resolve to the same colours as an explicit data-theme="dark", or an OS-dark
+  // page mixes light and dark values (for example white text on a light accent).
+  it('resolves to the same colours as data-theme="dark"', () => {
+    const viaMedia: Decls = {
+      ...light('tokens.css'),
+      ...osDark('tokens.css'),
+      ...light('system.css'),
+      ...osDark('system.css'),
+    }
+    const explicit = baseDark()
+    for (const token of Object.keys(explicit)) {
+      if (!/^--lk-(bg|fg|accent|success|warning|danger)/.test(token)) continue
+      expect(viaMedia[token], token).toBe(explicit[token])
+    }
+  })
+})

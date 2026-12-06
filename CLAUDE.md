@@ -125,3 +125,7 @@ tarball contents. Published versions are permanent — never reuse a version num
 - Don't commit `dist/`, `coverage/`, or `node_modules/` (all gitignored).
 - Don't rename CSS classes/tokens or change visible defaults without treating it as a breaking change.
 - Don't add a component without a docs-registry entry and tests.
+
+## Theme readability
+
+Every palette must pass `src/styles/themes.test.ts` in light and dark (contrast floors for body, secondary, faint, accent, status and button text; near-neutral page background). If a palette fails, fix the palette values; do not lower the floors. Faint text (`--lk-fg-subtle`) is still text: it is used for captions, chart labels and placeholders.
