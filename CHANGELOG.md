@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### DeepSpring 0.5.1-deepspring.5
+
+- Enabled buttons show a translucent, frosted face with a curved highlight and soft edge. On pointer hover the face and rim catch the light together. Reduced-transparency and increased-contrast modes keep opaque controls.
+
 ### DeepSpring 0.5.1-deepspring.4
 
 - Buttons distinguish primary actions, pressed toggles, keyboard focus and disabled controls using the active palette. Rounded shadows and pointer reflection remain on enabled glass buttons.
