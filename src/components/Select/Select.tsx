@@ -141,10 +141,11 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         container &&
         createPortal(
           <LiquidGlass
+            edgeLens
+            material="regular"
             ref={panelRef as never}
             radius={16}
             elevation={3}
-            material="thick"
             sheen={false}
             className="lk-select__menu"
             style={{ ...posStyle, width: 'auto' }}

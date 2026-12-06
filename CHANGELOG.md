@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.12
+
+- Use the regular floating glass material and optical rim for dialogs, menus, sheets, popovers, selects and toasts. Remove the separate modal coating and opaque menu backing.
+
 ## 0.5.1-deepspring.11
 
 - Frost shared dialogs and drawers using the selected theme, with a solid reduced-transparency fallback. Add a checked clipboard navigation icon.

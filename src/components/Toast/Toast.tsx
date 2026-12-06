@@ -102,6 +102,8 @@ function ToastCard({ item, dismiss }: { item: ToastItem; dismiss: (id: string) =
 
   return (
     <LiquidGlass
+      edgeLens
+      material="regular"
       radius={16}
       elevation={3}
       className={cx('lk-toast', 'lk-spring-in', variant !== 'glass' && `lk-toast--${variant}`)}

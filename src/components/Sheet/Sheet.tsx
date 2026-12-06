@@ -167,6 +167,8 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
         onClick={closeOnBackdrop ? onClose : undefined}
       />
       <LiquidGlass
+        edgeLens
+        material="regular"
         ref={mergeRefs(panelRef, ref) as never}
         elevation={3}
         sheen={false}

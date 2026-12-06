@@ -75,6 +75,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         onClick={closeOnBackdrop ? onClose : undefined}
       />
       <LiquidGlass
+        edgeLens
+        material="regular"
         ref={mergeRefs(panelRef, ref) as never}
         radius={28}
         elevation={3}

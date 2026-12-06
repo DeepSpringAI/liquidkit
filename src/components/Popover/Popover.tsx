@@ -95,6 +95,8 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
       {triggerEl}
       {open && (
         <LiquidGlass
+          edgeLens
+          material="regular"
           radius={16}
           elevation={3}
           className={cx(
