@@ -130,3 +130,11 @@
     outline-width: 3px;
   }
 }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html .lk-panel-surface {
+    background-color: var(--lk-bg-elev);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
