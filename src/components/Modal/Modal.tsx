@@ -79,7 +79,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         radius={28}
         elevation={3}
         {...rest}
-        className={cx('lk-modal__panel', className)}
+        className={cx('lk-modal__panel', 'lk-panel-surface', className)}
         style={{ width, ...style }}
         role="dialog"
         aria-modal="true"
