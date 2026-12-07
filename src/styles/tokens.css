@@ -86,6 +86,17 @@
   --lk-glass-highlight: rgba(255, 255, 255, 0.95);
   --lk-glass-inner-shadow: rgba(20, 30, 60, 0.12);
 
+  /* Light glass is white on a light page, so a resting card or button almost
+     vanished (Saeed, 7 Dec 2026: card 1.08:1, a glass button on a card 1.03:1).
+     The iOS way, with no outline: a card is a whiter sheet on the grey page, and
+     a glass button adapts to the light content under it by darkening its tint a
+     touch and casting a slightly deeper shadow. Its shape, white rim and colours
+     stay the same. A filled, outlined, re-rimmed or dark-edged button was rejected
+     the same day. Dark mode keeps its values. */
+  --lk-card-tint: rgba(255, 255, 255, 0.72);
+  --lk-control-tint: rgba(110, 122, 145, 0.08);
+  --lk-control-shadow: 0 1px 2px rgba(20, 30, 60, 0.12), 0 4px 12px -4px rgba(20, 30, 60, 0.18);
+
   /* drop shadows for floating glass */
   --lk-shadow-1: 0 2px 4px -2px rgba(20, 30, 60, 0.1), 0 8px 16px -8px rgba(20, 30, 60, 0.08);
   --lk-shadow-2: 0 3px 7px -4px rgba(20, 30, 60, 0.14), 0 8px 16px -7px rgba(20, 30, 60, 0.1);
@@ -119,6 +130,9 @@
   --lk-glass-border-soft: rgba(255, 255, 255, 0.1);
   --lk-glass-highlight: rgba(255, 255, 255, 0.75);
   --lk-glass-inner-shadow: rgba(0, 0, 0, 0.55);
+  --lk-card-tint: var(--lk-glass-tint);
+  --lk-control-tint: var(--lk-glass-tint);
+  --lk-control-shadow: var(--lk-shadow-1);
 
   --lk-glass-saturate: 1.8;
   --lk-glass-brightness: 1.12;
@@ -154,6 +168,9 @@
     --lk-glass-border-soft: rgba(255, 255, 255, 0.1);
     --lk-glass-highlight: rgba(255, 255, 255, 0.75);
     --lk-glass-inner-shadow: rgba(0, 0, 0, 0.55);
+    --lk-card-tint: var(--lk-glass-tint);
+    --lk-control-tint: var(--lk-glass-tint);
+    --lk-control-shadow: var(--lk-shadow-1);
     --lk-glass-saturate: 1.8;
     --lk-glass-brightness: 1.12;
 

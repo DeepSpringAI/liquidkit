@@ -2,6 +2,10 @@
   display: flex;
 }
 
+.lk-card[data-tint='auto']:not([data-material]) > .lk-glass__tint {
+  background: var(--lk-card-tint, var(--lk-glass-tint));
+}
+
 .lk-card .lk-glass__content {
   width: 100%;
 }
@@ -14,4 +18,16 @@
 }
 .lk-card--pad-lg {
   padding: 32px;
+}
+
+/* On a phone a card's padding is the iOS inset: 32px inside a 20px page margin
+   left text 72% of a 375px screen and made every line wrap and feel oversized
+   (Saeed, 7 Dec 2026: "everything is so big"). */
+@media (max-width: 640px) {
+  .lk-card--pad-lg {
+    padding: 20px;
+  }
+  .lk-card--pad-md {
+    padding: 16px;
+  }
 }

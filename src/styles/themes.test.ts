@@ -32,6 +32,14 @@ const MAX_BG_CHROMA = { light: 0.016, dark: 0.045 }
  * the same hue blended into it (Amber 1.02, Glacier 1.02).
  */
 const LIGHT_CARD = { minLift: 1.06, maxChroma: 0.012 }
+/**
+ * Saeed, 7 December 2026: on a light page "the open button is so white that no
+ * one would see it" and the cards could not be seen either (card 1.08:1, a glass
+ * button on a card 1.03:1, both edged in white). The iOS answer, with no
+ * outline: a card is a whiter sheet that lifts off the grey page, and a glass
+ * button darkens its tint a touch and deepens its shadow on light content.
+ */
+const LIGHT_SURFACES = { cardLift: 1.1, buttonOnCard: 1.04 }
 
 type Decls = Record<string, string>
 type Rgba = [number, number, number, number]
@@ -169,6 +177,20 @@ describe('theme readability', () => {
       })
 
       if (mode === 'light') {
+        it('lets cards and buttons be seen on the page', () => {
+          const card = over(t('card-tint'), t('bg'))
+          expect(+contrast(card, t('bg')).toFixed(2), 'card lift').toBeGreaterThanOrEqual(
+            LIGHT_SURFACES.cardLift,
+          )
+          // A glass button keeps its material; a slightly darker tint and a deeper
+          // shadow separate it from the white card, as on iOS.
+          expect(
+            +contrast(over(t('control-tint'), card), card).toFixed(2),
+            'button tint on a card',
+          ).toBeGreaterThanOrEqual(LIGHT_SURFACES.buttonOnCard)
+          expect(tokens['--lk-control-shadow'], 'button shadow').not.toBe(tokens['--lk-shadow-1'])
+        })
+
         it('keeps glass cards white enough to stand off the page', () => {
           for (const token of ['glass-tint', 'glass-tint-strong']) {
             const card = over(t(token), t('bg'))

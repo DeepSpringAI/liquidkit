@@ -48,10 +48,26 @@ export function useAnchoredPosition(
     const anchor = anchorRef.current
     const panel = panelRef.current
     if (!anchor || !panel) return
-    const a = anchor.getBoundingClientRect()
-    const p = panel.getBoundingClientRect()
-    const vw = document.documentElement.clientWidth
-    const vh = document.documentElement.clientHeight
+    // An app may scale the whole page with CSS zoom (a display size setting).
+    // Chrome and Firefox then measure rects on screen but place a fixed panel
+    // in the zoomed space, so convert. The ratio of the panel's on-screen width
+    // to its layout width is the zoom wherever an engine applies it, and 1
+    // wherever it does not, so this needs no browser check.
+    const zoom = panel.offsetWidth
+      ? panel.getBoundingClientRect().width / panel.offsetWidth || 1
+      : 1
+    const scale = (r: DOMRect) => ({
+      top: r.top / zoom,
+      bottom: r.bottom / zoom,
+      left: r.left / zoom,
+      right: r.right / zoom,
+      width: r.width / zoom,
+      height: r.height / zoom,
+    })
+    const a = scale(anchor.getBoundingClientRect())
+    const p = scale(panel.getBoundingClientRect())
+    const vw = document.documentElement.clientWidth / zoom
+    const vh = document.documentElement.clientHeight / zoom
     const [side, align] = placement.split('-') as ['top' | 'bottom', 'start' | 'end']
 
     const spaceBelow = vh - a.bottom

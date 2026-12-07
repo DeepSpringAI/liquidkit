@@ -4,7 +4,7 @@
 
 .lk-tpl {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--lk-zoom, 1));
   width: 100%;
   overflow: hidden;
   isolation: isolate;

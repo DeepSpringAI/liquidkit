@@ -97,6 +97,7 @@
     /* A defined, contrasting edge instead of a soft light-catching hairline. */
     --lk-glass-border: var(--lk-fg);
     --lk-glass-border-soft: var(--lk-fg);
+    --lk-card-tint: var(--lk-glass-solid);
     --lk-glass-highlight: transparent;
     --lk-glass-inner-shadow: transparent;
     --lk-fg-muted: var(--lk-fg);

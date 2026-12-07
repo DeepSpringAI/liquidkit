@@ -1,5 +1,8 @@
 .lk-tabs {
   display: inline-flex;
+  /* Never squeezed below its labels by a row beside it: squeezed, the segments cannot all be as
+     wide as the longest label, and the highlight drifts off its label. */
+  flex-shrink: 0;
 }
 .lk-tabs .lk-glass__content {
   width: 100%;
@@ -7,7 +10,11 @@
 
 .lk-tabs__track {
   position: relative;
-  display: flex;
+  /* Equal segments, each as wide as the longest label. With flex, a longer label ("System") pushed
+     its own segment wider while the indicator assumed equal widths, so the highlight sat off its
+     label (Saeed, 7 Dec 2026). Grid 1fr tracks in an auto-width control size to the widest. */
+  display: grid;
+  grid-template-columns: repeat(var(--lk-tabs-count, 1), 1fr);
   padding: 4px;
   width: 100%;
 }
@@ -32,7 +39,6 @@
 .lk-tabs__tab {
   position: relative;
   z-index: 1;
-  flex: 1 1 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -13,7 +13,8 @@
 
 .lk-menu__panel {
   position: absolute;
-  z-index: 70;
+  /* Above a Modal (1000), for a menu opened inside a dialog; see Select.css. */
+  z-index: 1100;
   min-width: 200px;
   animation: lk-pop var(--lk-spring-duration-sm) var(--lk-spring-snappy);
 }
@@ -112,7 +113,7 @@
   background: var(--lk-fill-tertiary);
 }
 .lk-menu__panel--sub {
-  z-index: 71;
+  z-index: 1101;
 }
 
 .lk-menu__divider {

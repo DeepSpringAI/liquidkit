@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.20
+
+- Light mode: cards and buttons separate from the page the iOS way, with no outline. Cards use a whiter tint (`--lk-card-tint`, 72% white) and lift 1.1:1 off the page; buttons use a faint grey control tint (`--lk-control-tint`) and a short two-layer shadow (`--lk-control-shadow`), so a button on a card reads at 1.04:1 plus its shadow. Dark mode is unchanged (the tokens fall back to the glass tint and `--lk-shadow-1`). Increased contrast uses solid glass for cards. `themes.test.ts` checks both lifts. Outlined, filled, re-rimmed and dark-edged buttons were tried and rejected by Saeed on 7 December.
+- Disabled buttons keep their glass and only dim the label, so content behind a sticky bar no longer shows through them. A disabled accent button falls back to the control tint.
+- Display size: an app can scale the whole interface with CSS `zoom` on the root and `--lk-zoom`. Modal, Sheet and the page templates divide viewport heights by `--lk-zoom`, and anchored menus, selects and popovers measure the zoom so they open next to their trigger.
+- `Tabs` keep equal segments with the labels centred (grid track, and the control no longer shrinks inside a flex row).
+- Select and Menu panels open above a Modal (z-index 1100). A Select inside a dialog, such as a role picker in Settings, opened behind it and appeared to show nothing.
+- Cards use 20 px and 16 px padding for `lg` and `md` on phones (640 px and below), close to iOS insets.
+
 ## 0.5.1-deepspring.19
 
 - New `EmptyState` for a page or list with nothing to show yet. Size `lg` puts an illustration on a glass disc over a soft glow in the theme's accent, with a title, description and optional actions; it rises in once and is static after that, so it costs nothing on older phones. Size `sm` is a quiet title and line for an empty list or a search with no results. The illustration is decorative (hidden from screen readers) and should be drawn in `currentColor` and `var(--lk-accent)` so it follows the theme. Added because TheMachine's empty pages were a bare sentence, each styled by hand.

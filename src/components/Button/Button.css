@@ -147,7 +147,25 @@
   }
 }
 
+/* A disabled button keeps its glass, as on iOS: only the label greys out, and an
+   accent button loses its colour. Fading the whole button let the content behind
+   show through it. */
 .lk-btn:disabled {
-  opacity: 0.5;
   pointer-events: none;
+}
+.lk-btn:disabled .lk-btn__inner {
+  opacity: 0.4;
+}
+.lk-btn.lk-glass[data-tint='accent']:disabled > .lk-glass__tint {
+  background: var(--lk-control-tint, var(--lk-glass-tint));
+}
+
+/* A glass button adapts to the content under it: on light content its tint
+   darkens a touch and its shadow deepens, the way iOS separates glass from a
+   white surface without an outline. Accent buttons keep their colour tint. */
+.lk-btn.lk-glass[data-tint='auto'] > .lk-glass__tint {
+  background: var(--lk-control-tint, var(--lk-glass-tint));
+}
+.lk-btn.lk-glass[data-elevation='1'] {
+  box-shadow: var(--lk-control-shadow, var(--lk-shadow-1));
 }
