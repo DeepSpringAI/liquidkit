@@ -98,7 +98,7 @@
 }
 .lk-menu__check {
   flex: 0 0 auto;
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-menu__chevron {
   flex: 0 0 auto;

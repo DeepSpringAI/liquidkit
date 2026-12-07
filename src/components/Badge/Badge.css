@@ -31,7 +31,7 @@
 }
 .lk-badge--accent {
   background: var(--lk-accent-soft);
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-badge--success {
   background: color-mix(in srgb, var(--lk-success) 18%, transparent);

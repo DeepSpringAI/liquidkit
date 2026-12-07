@@ -32,7 +32,7 @@
 .lk-toast__icon {
   flex: 0 0 auto;
   display: flex;
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-toast--success .lk-toast__icon {
   color: var(--lk-system-green);
@@ -67,7 +67,7 @@
   padding: 4px 6px;
   border: 0;
   background: transparent;
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
   font: inherit;
   font-size: 15px;
   font-weight: 600;

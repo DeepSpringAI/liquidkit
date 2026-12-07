@@ -35,7 +35,7 @@
   transform: scale(0.9);
 }
 .lk-tabbar__item.is-active {
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-tabbar__item:focus-visible {
   outline: 2px solid var(--lk-accent);

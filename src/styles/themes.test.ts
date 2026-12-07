@@ -18,7 +18,7 @@ const TEXT_FLOORS: Record<string, number> = {
   fg: 12,
   'fg-muted': 6,
   'fg-subtle': 4.5, // used for captions, chart labels and placeholders: still text
-  accent: 4.5, // links, selected labels
+  'accent-ink': 4.5, // links, selected labels (the accent itself in named palettes)
   success: 4.5, // badges and stat-tile deltas render these as text
   warning: 4.5,
   danger: 4.5,
@@ -27,14 +27,16 @@ const BUTTON_TEXT_FLOOR = 4.5 // --lk-accent-fg on --lk-accent
 /**
  * The default theme is the palette of the evaluation sketches Saeed approved.
  * Saeed, 7 December 2026: "the sketch looks better. i want you make them jsut
- * like that. everything." Five of its values sit under the floors above, so the
- * default theme is held to the sketch's own ratios instead: any further drop
- * still fails. Increased contrast (a11y.css) raises muted and faint text to the
- * body colour. The named palettes keep the full floors.
+ * like that. everything." Later that night he approved raising the faint
+ * captions and link text to 4.5:1 and keeping two sketch values below the
+ * floors: light secondary text (5.42:1) and white on the dark accent (3.16:1,
+ * the chosen score tile). The default theme is held to those ratios so nothing
+ * drops further. Increased contrast (a11y.css) raises muted text to the body
+ * colour. The named palettes keep the full floors.
  */
 const DEFAULT_FLOORS: Record<'light' | 'dark', Record<string, number>> = {
-  light: { 'fg-muted': 5.4, 'fg-subtle': 2.75, accent: 3.95 },
-  dark: { 'fg-subtle': 3.95, button: 3.15 },
+  light: { 'fg-muted': 5.4 },
+  dark: { button: 3.15 },
 }
 /** OKLCH chroma of the page background: above this a page reads as a colour wash. */
 const MAX_BG_CHROMA = { light: 0.016, dark: 0.045 }
@@ -119,13 +121,18 @@ function themes(): { name: string; mode: 'light' | 'dark'; tokens: Decls }[] {
     list.push({
       name,
       mode: 'light',
-      tokens: { ...baseLight(), ...pick('themes.css', `[data-palette='${name}']`) },
+      tokens: {
+        ...baseLight(),
+        ...pick('themes.css', '[data-palette]'),
+        ...pick('themes.css', `[data-palette='${name}']`),
+      },
     })
     list.push({
       name,
       mode: 'dark',
       tokens: {
         ...baseDark(),
+        ...pick('themes.css', '[data-palette]'),
         ...pick('themes.css', `[data-palette='${name}']`),
         ...pick('themes.css', `[data-theme='dark'][data-palette='${name}']`),
       },
@@ -165,7 +172,12 @@ function chroma(c: Rgba): number {
 
 describe('theme readability', () => {
   for (const { name, mode, tokens } of themes()) {
-    const t = (k: string) => parse(tokens[`--lk-${k}`])
+    const raw = (k: string): string | undefined => {
+      const v = tokens[`--lk-${k}`]
+      const ref = v?.match(/^var\(--lk-([a-z-]+)\)$/)
+      return ref ? raw(ref[1]) : v
+    }
+    const t = (k: string) => parse(raw(k))
     describe(`${name} ${mode}`, () => {
       it('keeps every text colour above its contrast floor on both surfaces', () => {
         for (const [token, base] of Object.entries(TEXT_FLOORS)) {

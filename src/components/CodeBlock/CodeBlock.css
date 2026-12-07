@@ -167,7 +167,7 @@
   color: color-mix(in srgb, var(--lk-accent) 45%, var(--lk-fg));
 }
 .lk-tok--keyword {
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-tok--type {
   color: color-mix(in srgb, var(--lk-accent) 72%, var(--lk-fg));

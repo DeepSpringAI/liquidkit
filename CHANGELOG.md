@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.25
+
+- New token `--lk-accent-ink`: the accent used as text on the page (links, selected tabs and menu items, badges, table sort, select check, toast icon, pricing price, code keywords). In the default theme it is a slightly deeper blue (`#2a64dc` light, 4.65:1 on the page) than the button fill (`#2f6fed`), which stays as in the sketches; dark keeps `#5b8cff`. Named palettes set it to their own accent (`[data-palette]` in themes.css), so they are unchanged. Components read `var(--lk-accent-ink, var(--lk-accent))`.
+- Default theme faint text (`--lk-fg-subtle`, `--lk-label-tertiary`) raised to 4.5:1: `#676d7b` light (was `#8a90a0`, 2.79:1) and `#7d8393` dark (was `#727889`, 3.99:1 on raised surfaces). Saeed approved this on 7 December 2026, keeping two sketch values below the floors: light secondary text (5.42:1) and white on the dark accent (3.16:1). `themes.test.ts` now checks `--lk-accent-ink` against the 4.5 floor in every palette.
+
 ## 0.5.1-deepspring.24
 
 - The default theme now uses the palette of the evaluation sketches Saeed approved on 7 December 2026 ("the sketch looks better. i want you make them jsut like that. everything."). Light: page `#edf0f5`, raised surface `#ffffff`, text `#14161b`, secondary `#5b6170`, faint `#8a90a0`, accent `#2f6fed`, separators `rgba(20,22,27,.09)`, control fill (`--lk-fill-quaternary`) `rgba(20,22,27,.045)`. Dark: page `#0c0e13`, surface `#161920`, text `#eef0f5`, secondary `#a3a9b8`, faint `#727889`, accent `#5b8cff` with white button text, separators `rgba(255,255,255,.08)`. The label hierarchy (`--lk-label*`) follows the same text colours, and the status hues (blue, amber, purple, teal, coral, gray) take the sketch's base, soft and ink values. Separators are much lighter than the iOS values they replace. This changes every app on the default theme; the named palettes keep their own colours.

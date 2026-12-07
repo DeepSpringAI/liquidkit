@@ -35,6 +35,12 @@
    (equal specificity, themes.css wins on source order over the base dark block).
    ========================================================================== */
 
+/* Named palettes colour accent text with their own accent; only the default
+   theme has a separate, deeper link blue (tokens.css). */
+[data-palette] {
+  --lk-accent-ink: var(--lk-accent);
+}
+
 /* ===========================================================================
    AURORA — teal / emerald
    ========================================================================= */

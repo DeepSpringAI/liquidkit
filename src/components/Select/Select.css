@@ -84,7 +84,7 @@
   background: var(--lk-glass-border-soft);
 }
 .lk-select__option.is-selected {
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 
 @media (prefers-reduced-motion: reduce) {

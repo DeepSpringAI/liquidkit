@@ -157,7 +157,7 @@
   color: var(--lk-label);
 }
 .lk-table__sort.is-active svg {
-  color: var(--lk-accent);
+  color: var(--lk-accent-ink, var(--lk-accent));
 }
 .lk-table__sort:focus-visible {
   outline: 2px solid var(--lk-accent);

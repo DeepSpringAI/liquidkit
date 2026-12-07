@@ -24,7 +24,7 @@
 
   /* Default palette = the evaluation sketches Saeed approved on 7 Dec 2026
      (text, page, lines, accent and status hues). White on this accent is
-     4.55:1; as link text on the page it is 3.98:1 (themes.test.ts). */
+     4.55:1; link text uses the deeper --lk-accent-ink (tokens.css). */
   --lk-accent: #2f6fed;
   --lk-accent-fg: #ffffff;
   --lk-accent-soft: rgba(47, 111, 237, 0.12);
@@ -32,7 +32,7 @@
   /* ---- label hierarchy (light) ---- */
   --lk-label: #14161b;
   --lk-label-secondary: #5b6170;
-  --lk-label-tertiary: #8a90a0;
+  --lk-label-tertiary: #676d7b;
   --lk-label-quaternary: rgba(60, 60, 67, 0.18);
 
   /* ---- fill hierarchy (controls, light) ---- */
@@ -136,7 +136,7 @@
 
   --lk-label: #eef0f5;
   --lk-label-secondary: #a3a9b8;
-  --lk-label-tertiary: #727889;
+  --lk-label-tertiary: #7d8393;
   --lk-label-quaternary: rgba(235, 235, 245, 0.16);
 
   --lk-fill: rgba(120, 120, 128, 0.36);
@@ -178,7 +178,7 @@
 
     --lk-label: #eef0f5;
     --lk-label-secondary: #a3a9b8;
-    --lk-label-tertiary: #727889;
+    --lk-label-tertiary: #7d8393;
     --lk-label-quaternary: rgba(235, 235, 245, 0.16);
 
     --lk-fill: rgba(120, 120, 128, 0.36);

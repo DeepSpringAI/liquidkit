@@ -68,11 +68,14 @@
   --lk-bg-elev: #ffffff;
   --lk-fg: #14161b;
   --lk-fg-muted: #5b6170;
-  --lk-fg-subtle: #8a90a0;
+  --lk-fg-subtle: #676d7b;
 
   --lk-accent: #2f6fed;
   --lk-accent-fg: #ffffff;
   --lk-accent-soft: rgba(47, 111, 237, 0.12);
+  /* Accent used as text on the page (links, selected labels): a touch deeper than the
+     button fill so it reads at 4.5:1. Named palettes use their accent (themes.css). */
+  --lk-accent-ink: #2a64dc;
 
   --lk-success: #11733a;
   --lk-warning: #9a5400;
@@ -136,11 +139,12 @@
   --lk-bg-elev: #161920;
   --lk-fg: #eef0f5;
   --lk-fg-muted: #a3a9b8;
-  --lk-fg-subtle: #727889;
+  --lk-fg-subtle: #7d8393;
 
   --lk-accent: #5b8cff;
   --lk-accent-fg: #ffffff;
   --lk-accent-soft: rgba(91, 140, 255, 0.17);
+  --lk-accent-ink: #5b8cff;
 
   --lk-success: #34d27b;
   --lk-warning: #f3b14b;
@@ -194,10 +198,11 @@
     --lk-bg-elev: #161920;
     --lk-fg: #eef0f5;
     --lk-fg-muted: #a3a9b8;
-    --lk-fg-subtle: #727889;
+    --lk-fg-subtle: #7d8393;
 
     --lk-accent: #5b8cff;
     --lk-accent-soft: rgba(91, 140, 255, 0.17);
+    --lk-accent-ink: #5b8cff;
 
     --lk-success: #34d27b;
     --lk-warning: #f3b14b;
