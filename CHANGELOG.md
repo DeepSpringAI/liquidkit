@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.22
+
+- `ChoiceTiles` `md` tiles are a fixed 54 x 44 px instead of stretching to fill their column (in a wide column they had grown to about 79 x 50 px with the detail wrapping to two lines). The detail is 9.5 px in the muted colour, and a tile takes a `title` for the full wording behind a short detail.
+- `ChoiceTiles` `lg`: the chosen tile is the accent tint with a 2 px accent edge and keeps its text colour, instead of a solid accent fill; the number sits at the top. Both follow the sketch Saeed approved on 7 December 2026.
+
 ## 0.5.1-deepspring.21
 
 - Status hues for showing where things are: `--lk-hue-blue`, `amber`, `purple`, `teal`, `coral` and `gray`, each with `-soft` (a fill) and `-ink` (text on that fill) in light and dark. `.lk-hue-<name>` sets `--lk-h`, `--lk-h-soft` and `--lk-h-ink`, and the `Hue` type and `hueClass()` are exported. They are for status only; the theme's palette and accent are unchanged.

@@ -18,6 +18,8 @@ export interface ChoiceTile<T extends string | number> {
   detail?: ReactNode
   /** Accessible name when the label and detail alone are not enough. */
   'aria-label'?: string
+  /** Tooltip, for example the full wording behind a short detail. */
+  title?: string
 }
 
 export interface ChoiceTilesProps<T extends string | number> extends Omit<
@@ -27,7 +29,7 @@ export interface ChoiceTilesProps<T extends string | number> extends Omit<
   options: ChoiceTile<T>[]
   value?: T
   onChange?: (value: T) => void
-  /** `md` sits in a row beside its question; `lg` fills a phone screen, two to a row. @default 'md' */
+  /** `md`: compact 54 x 44 tiles in a row beside their question; `lg` fills a phone screen, two to a row. @default 'md' */
   size?: 'md' | 'lg'
   disabled?: boolean
   /** Radio group name. Generated when omitted. */
@@ -63,6 +65,7 @@ function ChoiceTilesInner<T extends string | number>(
         <label
           key={String(option.value)}
           className="lk-choices__tile"
+          title={option.title}
           data-selected={value === option.value || undefined}
         >
           <input

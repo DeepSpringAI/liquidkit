@@ -22,4 +22,13 @@ describe('ChoiceTiles', () => {
     expect(container.firstChild).toHaveClass('lk-choices--lg')
     screen.getAllByRole('radio').forEach((r) => expect(r).toBeDisabled())
   })
+
+  it('shows the full wording as a tooltip behind a short detail', () => {
+    const short = [{ value: 1, label: '1', detail: 'Needs', title: 'Improvement needed' }]
+    const { container } = render(<ChoiceTiles options={short} />)
+    expect(container.querySelector('.lk-choices__tile')).toHaveAttribute(
+      'title',
+      'Improvement needed',
+    )
+  })
 })
