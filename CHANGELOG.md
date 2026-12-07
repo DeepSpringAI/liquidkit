@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.23
+
+- `Sidebar` items are regular weight (400) in the theme's muted text colour (`--lk-fg-muted`), with the current place still filled with the accent. They were weight 500 in the label colour, which read heavier than the sketches Saeed approved on 7 December 2026. This changes every sidebar.
+
 ## 0.5.1-deepspring.22
 
 - `ChoiceTiles` `md` tiles are a fixed 54 x 44 px instead of stretching to fill their column (in a wide column they had grown to about 79 x 50 px with the detail wrapping to two lines). The detail is 9.5 px in the muted colour, and a tile takes a `title` for the full wording behind a short detail.

@@ -62,10 +62,12 @@
   padding: 7px 10px;
   border: 0;
   background: transparent;
-  color: var(--lk-label);
+  /* Regular weight in the theme's muted text, as in the sketches approved on 7 December 2026; the current
+     place is filled with the accent. */
+  color: var(--lk-fg-muted);
   font: inherit;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   text-align: start;
   text-decoration: none;
   cursor: pointer;
