@@ -70,3 +70,8 @@
   color: var(--lk-fg-muted);
   font-weight: 700;
 }
+
+.lk-avatar--hue .lk-avatar__inner {
+  background: var(--lk-h-soft);
+  color: var(--lk-h-ink);
+}

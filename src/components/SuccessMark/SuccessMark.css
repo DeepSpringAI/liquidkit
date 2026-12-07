@@ -1,0 +1,38 @@
+.lk-success-mark {
+  display: inline-flex;
+}
+.lk-success-mark__disc {
+  fill: var(--lk-h-soft);
+  stroke: var(--lk-h);
+  stroke-width: 4;
+  stroke-dasharray: 277;
+  stroke-dashoffset: 277;
+  animation: lk-success-ring 0.5s var(--lk-ease) forwards;
+}
+.lk-success-mark__check {
+  fill: none;
+  stroke: var(--lk-h);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: lk-success-check 0.35s 0.35s var(--lk-ease) forwards;
+}
+@keyframes lk-success-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lk-success-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-success-mark__disc,
+  .lk-success-mark__check {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

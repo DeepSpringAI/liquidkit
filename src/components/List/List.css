@@ -168,3 +168,37 @@ button.lk-listrow {
 [dir='rtl'] .lk-listrow__chevron {
   transform: scaleX(-1);
 }
+
+/* ---- plain: rows on the page, no surface ---- */
+.lk-list--plain .lk-list__header {
+  padding-inline: 0;
+}
+.lk-list--plain .lk-list__footer {
+  padding-inline: 0;
+}
+.lk-list__surface--plain {
+  overflow: visible;
+  border-top: 1px solid var(--lk-separator);
+}
+.lk-list--plain .lk-listrow {
+  padding-inline: 6px;
+  border-radius: 12px;
+}
+.lk-list--plain .lk-listrow::after,
+.lk-list--plain .lk-listrow:last-child::after {
+  content: '';
+  position: absolute;
+  inset-inline: 6px 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--lk-separator);
+}
+.lk-list--plain .lk-listrow__leading {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+}
+.lk-list--plain .lk-listrow__title {
+  font-size: 16px;
+  font-weight: 600;
+}

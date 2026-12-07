@@ -169,3 +169,15 @@
 .lk-btn.lk-glass[data-elevation='1'] {
   box-shadow: var(--lk-control-shadow, var(--lk-shadow-1));
 }
+
+/* An accent button is the prominent glass button of iOS 26: the theme's accent
+   fills the glass and the label is white, so the one main action on a screen or
+   in a dialog stands out (Saeed, 7 Dec 2026: the primary button was weak, the
+   accent at 14% under dark text). Disabled, it falls back to the control tint
+   above and the ordinary label colour. */
+.lk-btn.lk-glass[data-tint='accent']:not(:disabled) > .lk-glass__tint {
+  background: var(--lk-accent);
+}
+.lk-btn--accent:not(:disabled) {
+  color: var(--lk-accent-fg);
+}

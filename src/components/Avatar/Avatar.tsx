@@ -1,5 +1,6 @@
 import { forwardRef, Children, type HTMLAttributes, type ReactNode } from 'react'
 import { cx } from '../../utils/cx'
+import { hueClass, type Hue } from '../../utils/hue'
 import './Avatar.css'
 
 export type AvatarStatus = 'online' | 'offline' | 'busy' | 'away'
@@ -14,6 +15,8 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   status?: AvatarStatus
   /** Glass ring around the avatar. */
   ring?: boolean
+  /** Initials on a soft status hue instead of glass. */
+  hue?: Hue
 }
 
 function initials(name?: string): string {
@@ -24,13 +27,19 @@ function initials(name?: string): string {
 
 /** A circular avatar with image or initials, optional status dot and ring. */
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
-  { src, alt, name, size = 44, status, ring = false, className, style, ...rest },
+  { src, alt, name, size = 44, status, ring = false, hue, className, style, ...rest },
   ref,
 ) {
   return (
     <div
       ref={ref}
-      className={cx('lk-avatar', ring && 'lk-avatar--ring', className)}
+      className={cx(
+        'lk-avatar',
+        ring && 'lk-avatar--ring',
+        hue && 'lk-avatar--hue',
+        hueClass(hue),
+        className,
+      )}
       style={{ width: size, height: size, ...style }}
       {...rest}
     >

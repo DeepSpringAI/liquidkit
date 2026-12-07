@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '../../utils/cx'
 import './Progress.css'
 
@@ -19,6 +19,8 @@ export interface ProgressProps {
   /** ring stroke thickness in px @default 8 */
   thickness?: number
   showValue?: boolean
+  /** Ring only: what to show in the middle instead of the percentage, for example "3/8". */
+  label?: ReactNode
   accent?: string
   glow?: boolean
   className?: string
@@ -36,6 +38,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
     size,
     thickness = 8,
     showValue = false,
+    label,
     accent,
     glow = false,
     className,
@@ -93,7 +96,11 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
             transform={`rotate(-90 ${d / 2} ${d / 2})`}
           />
         </svg>
-        {showValue && !indeterminate && <span className="lk-progress-ring__label">{pctText}%</span>}
+        {label != null ? (
+          <span className="lk-progress-ring__label">{label}</span>
+        ) : (
+          showValue && !indeterminate && <span className="lk-progress-ring__label">{pctText}%</span>
+        )}
       </div>
     )
   }

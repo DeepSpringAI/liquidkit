@@ -19,6 +19,12 @@ export interface ListProps extends HTMLAttributes<HTMLDivElement> {
   elevation?: 0 | 1 | 2 | 3
   /** Render a glass surface. Set false for an opaque grouped background. @default true */
   glass?: boolean
+  /**
+   * Rows straight on the page, divided by hairlines, with no surface: content in
+   * a list of people or messages, where glass belongs to the bars and sheets
+   * floating above it. Overrides `glass` and `inset`.
+   */
+  plain?: boolean
 }
 
 /** A grouped, inset list — the iOS Settings surface. Fill it with {@link ListRow}s. */
@@ -31,6 +37,7 @@ export const List = forwardRef<HTMLDivElement, ListProps>(function List(
     tint = 'auto',
     elevation = 1,
     glass = true,
+    plain = false,
     className,
     style,
     ...rest
@@ -43,11 +50,13 @@ export const List = forwardRef<HTMLDivElement, ListProps>(function List(
     <div
       ref={ref}
       {...rest}
-      className={cx('lk-list', inset && 'lk-list--inset', className)}
+      className={cx('lk-list', plain ? 'lk-list--plain' : inset && 'lk-list--inset', className)}
       style={style}
     >
       {header != null && <div className="lk-list__header">{header}</div>}
-      {glass ? (
+      {plain ? (
+        <div className="lk-list__surface lk-list__surface--plain">{group}</div>
+      ) : glass ? (
         <LiquidGlass
           radius={inset ? 18 : 0}
           tint={tint}

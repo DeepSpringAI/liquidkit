@@ -1,0 +1,43 @@
+.lk-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lk-timeline__item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--lk-fg);
+}
+.lk-timeline__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 5px 0 0 1px;
+  border-radius: 50%;
+  background: var(--lk-h);
+}
+.lk-timeline--connected .lk-timeline__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  bottom: 1px;
+  inset-inline-start: 5px;
+  width: 1.5px;
+  background: var(--lk-separator);
+}
+.lk-timeline__body {
+  min-width: 0;
+}
+.lk-timeline__title {
+  display: block;
+}
+.lk-timeline__time {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--lk-fg-subtle);
+}

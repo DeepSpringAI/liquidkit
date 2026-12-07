@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.21
+
+- Status hues for showing where things are: `--lk-hue-blue`, `amber`, `purple`, `teal`, `coral` and `gray`, each with `-soft` (a fill) and `-ink` (text on that fill) in light and dark. `.lk-hue-<name>` sets `--lk-h`, `--lk-h-soft` and `--lk-h-ink`, and the `Hue` type and `hueClass()` are exported. They are for status only; the theme's palette and accent are unchanged.
+- `Badge` and `Avatar` take a `hue`: a soft fill with ink text, and for a badge a dot in the hue.
+- `List` takes `plain`: rows on the page with hairline separators and no card behind them, for content that should not sit in a box. Its titles are 16 px, weight 600.
+- `Progress` ring takes a `label` for custom centre content.
+- New `Journey`: the steps something passes through, done, current and still to come, each step in its own hue; `compact` draws four dots for a list row, and it stacks vertically in a narrow container.
+- New `Timeline`: who did what and when, one dot per event in its hue, with or without a connecting line.
+- New `ChoiceTiles`: a radio group drawn as tiles with a number and a word, `md` in a row and `lg` as a two-by-two grid for thumbs on a phone. Native radios underneath, so keyboard and screen readers work as usual. Hover applies only to devices with a pointer, so it cannot stick after a tap.
+- New `StackedBar`: one bar split into coloured segments with a legend; with `onSelect` the segments are buttons and `selected` dims the others.
+- New `SuccessMark`: an animated check for a finished action, static under reduced motion.
+- The accent button is now filled with the accent and uses `--lk-accent-fg` for its label (it was a 14% accent tint with ordinary text, which made the main action on a page weak). The accent and its foreground already meet 4.5:1 in every theme (`themes.test.ts`). This changes how every accent button looks.
+- None of the new components uses `backdrop-filter`.
+
 ## 0.5.1-deepspring.20
 
 - Light mode: cards and buttons separate from the page the iOS way, with no outline. Cards use a whiter tint (`--lk-card-tint`, 72% white) and lift 1.1:1 off the page; buttons use a faint grey control tint (`--lk-control-tint`) and a short two-layer shadow (`--lk-control-shadow`), so a button on a card reads at 1.04:1 plus its shadow. Dark mode is unchanged (the tokens fall back to the glass tint and `--lk-shadow-1`). Increased contrast uses solid glass for cards. `themes.test.ts` checks both lifts. Outlined, filled, re-rimmed and dark-edged buttons were tried and rejected by Saeed on 7 December.

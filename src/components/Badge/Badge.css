@@ -52,3 +52,11 @@
   border-radius: 50%;
   background: currentColor;
 }
+
+.lk-badge--hue {
+  background: var(--lk-h-soft);
+  color: var(--lk-h-ink);
+}
+.lk-badge--hue .lk-badge__dot {
+  background: var(--lk-h);
+}

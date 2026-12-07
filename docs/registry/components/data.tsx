@@ -23,6 +23,11 @@ import {
   SparkleIcon,
   SendIcon,
   EmptyState,
+  Journey,
+  Timeline,
+  ChoiceTiles,
+  StackedBar,
+  SuccessMark,
 } from '@hamidrezazargham/liquidkit'
 import type { TableSort } from '@hamidrezazargham/liquidkit'
 import type { ComponentDoc } from '../types'
@@ -1191,5 +1196,231 @@ export const emptyStateDoc: ComponentDoc = {
       default: '2',
       description: 'Heading level of the title.',
     },
+  ],
+}
+
+/* ------------------------------------------------------------ Status pieces */
+const routeSteps = [
+  { label: 'Team lead', detail: 'Omar Said', hue: 'blue' as const },
+  { label: 'Employee', detail: 'Huda Said', hue: 'amber' as const },
+  { label: 'Service lead', detail: 'Salim Hassan', hue: 'purple' as const },
+  { label: 'Complete', hue: 'teal' as const },
+]
+
+export const journeyDoc: ComponentDoc = {
+  slug: 'journey',
+  name: 'Journey',
+  category: 'Data Display',
+  summary:
+    'Where something is in a fixed route of steps: done steps in their colour, the current one as a ring. Stacks vertically when narrow; a compact form fits in a row.',
+  importLine: "import { Journey } from '@hamidrezazargham/liquidkit'",
+  examples: [
+    {
+      title: 'A form on its way',
+      demo: <Journey steps={routeSteps} current={1} />,
+      code: `<Journey current={1} steps={[
+  { label: 'Team lead', detail: 'Omar Said', hue: 'blue' },
+  { label: 'Employee', detail: 'Huda Said', hue: 'amber' },
+  { label: 'Service lead', detail: 'Salim Hassan', hue: 'purple' },
+  { label: 'Complete', hue: 'teal' },
+]} />`,
+      wide: true,
+    },
+    {
+      title: 'Compact, sent back',
+      demo: (
+        <Journey
+          compact
+          steps={routeSteps}
+          current={0}
+          currentHue="coral"
+          aria-label="Changes asked"
+        />
+      ),
+      code: `<Journey compact steps={steps} current={0} currentHue="coral" aria-label="Changes asked" />`,
+    },
+  ],
+  props: [
+    {
+      name: 'steps',
+      type: 'JourneyStep[]',
+      required: true,
+      description: 'Label, optional detail and hue of each step.',
+    },
+    {
+      name: 'current',
+      type: 'number',
+      required: true,
+      description: 'Index of the step in progress; steps.length when all are done.',
+    },
+    {
+      name: 'currentHue',
+      type: 'Hue',
+      description: 'Colour of the current step instead of its own.',
+    },
+    {
+      name: 'compact',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dots and lines only, for a row. Give it an aria-label.',
+    },
+    {
+      name: 'orientation',
+      type: "'auto' | 'horizontal' | 'vertical'",
+      default: "'auto'",
+      description: 'Auto stacks below 420px of width.',
+    },
+  ],
+}
+
+export const timelineDoc: ComponentDoc = {
+  slug: 'timeline',
+  name: 'Timeline',
+  category: 'Data Display',
+  summary:
+    'Who did what, in order, with a coloured dot per event. Connected for one history, loose for a feed.',
+  importLine: "import { Timeline } from '@hamidrezazargham/liquidkit'",
+  examples: [
+    {
+      title: 'History',
+      demo: (
+        <Timeline
+          items={[
+            { title: 'Prepared from NetSuite', time: '5 Dec' },
+            { title: 'Omar Said signed and sent it', time: '7 Dec, 09:19', hue: 'blue' },
+            { title: 'Huda Said agreed and signed', time: '7 Dec, 11:02', hue: 'amber' },
+          ]}
+        />
+      ),
+      code: `<Timeline items={[
+  { title: 'Prepared from NetSuite', time: '5 Dec' },
+  { title: 'Omar Said signed and sent it', time: '7 Dec, 09:19', hue: 'blue' },
+  { title: 'Huda Said agreed and signed', time: '7 Dec, 11:02', hue: 'amber' },
+]} />`,
+    },
+  ],
+  props: [
+    {
+      name: 'items',
+      type: 'TimelineItem[]',
+      required: true,
+      description: 'Title, time and hue of each event.',
+    },
+    {
+      name: 'connected',
+      type: 'boolean',
+      default: 'true',
+      description: 'Join the dots with a line.',
+    },
+  ],
+}
+
+function ChoiceTilesDemo({ size }: { size?: 'md' | 'lg' }) {
+  const [value, setValue] = useState<number>(3)
+  return (
+    <ChoiceTiles
+      size={size}
+      value={value}
+      onChange={setValue}
+      aria-label="Quality of work"
+      options={[
+        'Improvement needed',
+        'Close to expectations',
+        'Meets expectations',
+        'Outstanding',
+      ].map((detail, i) => ({ value: i + 1, label: String(i + 1), detail }))}
+    />
+  )
+}
+
+export const choiceTilesDoc: ComponentDoc = {
+  slug: 'choice-tiles',
+  name: 'ChoiceTiles',
+  category: 'Inputs',
+  summary:
+    'One answer from a few as large tiles, on native radios: a rating scale or a choice of plan.',
+  importLine: "import { ChoiceTiles } from '@hamidrezazargham/liquidkit'",
+  examples: [
+    {
+      title: 'In a row',
+      demo: <ChoiceTilesDemo />,
+      code: `<ChoiceTiles value={value} onChange={setValue} options={scale} aria-label="Quality of work" />`,
+      wide: true,
+    },
+    {
+      title: 'Phone size',
+      demo: <ChoiceTilesDemo size="lg" />,
+      code: `<ChoiceTiles size="lg" value={value} onChange={setValue} options={scale} />`,
+      wide: true,
+    },
+  ],
+  props: [
+    {
+      name: 'options',
+      type: 'ChoiceTile[]',
+      required: true,
+      description: 'Value, label and optional detail of each tile.',
+    },
+    { name: 'value', type: 'string | number', description: 'The chosen value.' },
+    { name: 'onChange', type: '(value) => void', description: 'Called with the new value.' },
+    {
+      name: 'size',
+      type: "'md' | 'lg'",
+      default: "'md'",
+      description: 'A row beside a question, or two to a row on a phone.',
+    },
+    { name: 'disabled', type: 'boolean', description: 'Read only.' },
+  ],
+}
+
+export const stackedBarDoc: ComponentDoc = {
+  slug: 'stacked-bar',
+  name: 'StackedBar',
+  category: 'Data Display',
+  summary:
+    'Parts of a whole in one bar, coloured by meaning. Segments can be buttons that filter a list.',
+  importLine: "import { StackedBar } from '@hamidrezazargham/liquidkit'",
+  examples: [
+    {
+      title: 'Forms by step',
+      demo: (
+        <StackedBar
+          segments={[
+            { key: 'tl', value: 120, hue: 'blue', label: 'With team leads' },
+            { key: 'chg', value: 9, hue: 'coral', label: 'Changes asked' },
+            { key: 'emp', value: 60, hue: 'amber', label: 'With employees' },
+            { key: 'sl', value: 30, hue: 'purple', label: 'With service leads' },
+            { key: 'done', value: 72, hue: 'teal', label: 'Complete' },
+          ]}
+        />
+      ),
+      code: `<StackedBar segments={[{ key: 'tl', value: 120, hue: 'blue', label: 'With team leads' }, …]} />`,
+      wide: true,
+    },
+  ],
+  props: [
+    {
+      name: 'segments',
+      type: 'StackedBarSegment[]',
+      required: true,
+      description: 'Key, value, hue and label of each part.',
+    },
+    { name: 'onSelect', type: '(key) => void', description: 'Makes each part a button.' },
+    { name: 'selected', type: 'string', description: 'The chosen part; the others dim.' },
+    { name: 'size', type: 'number', default: '14', description: 'Height in px.' },
+  ],
+}
+
+export const successMarkDoc: ComponentDoc = {
+  slug: 'success-mark',
+  name: 'SuccessMark',
+  category: 'Feedback',
+  summary:
+    'A check mark that draws itself once when something is sent or signed. Decorative; say what happened beside it.',
+  importLine: "import { SuccessMark } from '@hamidrezazargham/liquidkit'",
+  examples: [{ title: 'Sent', demo: <SuccessMark />, code: `<SuccessMark />` }],
+  props: [
+    { name: 'size', type: 'number', default: '88', description: 'Diameter in px.' },
+    { name: 'hue', type: 'Hue', default: "'teal'", description: 'Colour of the ring and check.' },
   ],
 }
