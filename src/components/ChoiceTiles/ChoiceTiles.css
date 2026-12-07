@@ -21,7 +21,7 @@
   min-height: 44px;
   padding: 4px 2px;
   border-radius: 12px;
-  background: var(--lk-control-tint);
+  background: var(--lk-fill-quaternary, var(--lk-control-tint));
   color: var(--lk-fg);
   cursor: pointer;
   text-align: center;

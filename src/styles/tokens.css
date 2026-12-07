@@ -64,15 +64,15 @@
   --lk-glass-brightness: 1.05;
 
   /* ============ LIGHT THEME (default) ============ */
-  --lk-bg: #e9edf4;
-  --lk-bg-elev: #f3f6fb;
-  --lk-fg: #0c0e14;
-  --lk-fg-muted: rgba(12, 14, 20, 0.74);
-  --lk-fg-subtle: rgba(12, 14, 20, 0.64);
+  --lk-bg: #edf0f5;
+  --lk-bg-elev: #ffffff;
+  --lk-fg: #14161b;
+  --lk-fg-muted: #5b6170;
+  --lk-fg-subtle: #8a90a0;
 
-  --lk-accent: #2f6bff;
+  --lk-accent: #2f6fed;
   --lk-accent-fg: #ffffff;
-  --lk-accent-soft: rgba(47, 107, 255, 0.16);
+  --lk-accent-soft: rgba(47, 111, 237, 0.12);
 
   --lk-success: #11733a;
   --lk-warning: #9a5400;
@@ -81,24 +81,24 @@
   /* Status hues: one colour per meaning (a step, a state), the same in every
      palette, as dashboards colour their series. Base for dots, rings and bars;
      soft for chip and avatar fills; ink for text on the soft fill. */
-  --lk-hue-blue: #3a6ee0;
-  --lk-hue-blue-soft: rgba(58, 110, 224, 0.14);
-  --lk-hue-blue-ink: #1d4cb3;
-  --lk-hue-amber: #cf8a14;
-  --lk-hue-amber-soft: rgba(207, 138, 20, 0.16);
-  --lk-hue-amber-ink: #8a5600;
-  --lk-hue-purple: #7b5be3;
-  --lk-hue-purple-soft: rgba(123, 91, 227, 0.14);
-  --lk-hue-purple-ink: #5536bd;
-  --lk-hue-teal: #1c9b77;
-  --lk-hue-teal-soft: rgba(28, 155, 119, 0.15);
-  --lk-hue-teal-ink: #0b6a50;
-  --lk-hue-coral: #e05d3a;
-  --lk-hue-coral-soft: rgba(224, 93, 58, 0.14);
-  --lk-hue-coral-ink: #a63a1b;
-  --lk-hue-gray: #a3abb9;
-  --lk-hue-gray-soft: rgba(110, 122, 145, 0.14);
-  --lk-hue-gray-ink: rgba(12, 14, 20, 0.7);
+  --lk-hue-blue: #2f6fed;
+  --lk-hue-blue-soft: rgba(47, 111, 237, 0.12);
+  --lk-hue-blue-ink: #1c4fc0;
+  --lk-hue-amber: #d98a1c;
+  --lk-hue-amber-soft: rgba(217, 138, 28, 0.15);
+  --lk-hue-amber-ink: #8a520a;
+  --lk-hue-purple: #7c5cdb;
+  --lk-hue-purple-soft: rgba(124, 92, 219, 0.13);
+  --lk-hue-purple-ink: #5236a8;
+  --lk-hue-teal: #14a38b;
+  --lk-hue-teal-soft: rgba(20, 163, 139, 0.13);
+  --lk-hue-teal-ink: #0b6e5d;
+  --lk-hue-coral: #e0623a;
+  --lk-hue-coral-soft: rgba(224, 98, 58, 0.13);
+  --lk-hue-coral-ink: #a23d1c;
+  --lk-hue-gray: #b7bcc8;
+  --lk-hue-gray-soft: rgba(20, 22, 27, 0.045);
+  --lk-hue-gray-ink: #5b6170;
 
   /* glass surface composition */
   --lk-glass-tint: rgba(255, 255, 255, 0.45);
@@ -132,38 +132,38 @@
 
 /* ============ DARK THEME ============ */
 [data-theme='dark'] {
-  --lk-bg: #07080c;
-  --lk-bg-elev: #0f1118;
-  --lk-fg: #f4f7fb;
-  --lk-fg-muted: rgba(244, 247, 251, 0.64);
-  --lk-fg-subtle: rgba(244, 247, 251, 0.54);
+  --lk-bg: #0c0e13;
+  --lk-bg-elev: #161920;
+  --lk-fg: #eef0f5;
+  --lk-fg-muted: #a3a9b8;
+  --lk-fg-subtle: #727889;
 
   --lk-accent: #5b8cff;
   --lk-accent-fg: #ffffff;
-  --lk-accent-soft: rgba(91, 140, 255, 0.22);
+  --lk-accent-soft: rgba(91, 140, 255, 0.17);
 
   --lk-success: #34d27b;
   --lk-warning: #f3b14b;
   --lk-danger: #ff5a5f;
 
-  --lk-hue-blue: #6f97ff;
-  --lk-hue-blue-soft: rgba(111, 151, 255, 0.2);
-  --lk-hue-blue-ink: #b0c6ff;
-  --lk-hue-amber: #f0b24a;
-  --lk-hue-amber-soft: rgba(240, 178, 74, 0.18);
-  --lk-hue-amber-ink: #f7cf89;
-  --lk-hue-purple: #a68cff;
-  --lk-hue-purple-soft: rgba(166, 140, 255, 0.2);
-  --lk-hue-purple-ink: #cdbdff;
-  --lk-hue-teal: #4fd1a7;
-  --lk-hue-teal-soft: rgba(79, 209, 167, 0.17);
-  --lk-hue-teal-ink: #93e7ca;
-  --lk-hue-coral: #ff8a6b;
-  --lk-hue-coral-soft: rgba(255, 138, 107, 0.18);
-  --lk-hue-coral-ink: #ffb6a2;
-  --lk-hue-gray: #5c6371;
-  --lk-hue-gray-soft: rgba(255, 255, 255, 0.08);
-  --lk-hue-gray-ink: rgba(244, 247, 251, 0.66);
+  --lk-hue-blue: #5b8cff;
+  --lk-hue-blue-soft: rgba(91, 140, 255, 0.17);
+  --lk-hue-blue-ink: #a9c2ff;
+  --lk-hue-amber: #f0a640;
+  --lk-hue-amber-soft: rgba(240, 166, 64, 0.17);
+  --lk-hue-amber-ink: #f7c985;
+  --lk-hue-purple: #9c82f0;
+  --lk-hue-purple-soft: rgba(156, 130, 240, 0.18);
+  --lk-hue-purple-ink: #cdbefa;
+  --lk-hue-teal: #2cc4a8;
+  --lk-hue-teal-soft: rgba(44, 196, 168, 0.16);
+  --lk-hue-teal-ink: #8fe6d4;
+  --lk-hue-coral: #f07b55;
+  --lk-hue-coral-soft: rgba(240, 123, 85, 0.17);
+  --lk-hue-coral-ink: #f8b39b;
+  --lk-hue-gray: #3a3f4b;
+  --lk-hue-gray-soft: rgba(255, 255, 255, 0.06);
+  --lk-hue-gray-ink: #a3a9b8;
 
   --lk-glass-tint: rgba(255, 255, 255, 0.1);
   --lk-glass-tint-strong: rgba(255, 255, 255, 0.16);
@@ -190,37 +190,37 @@
 /* Follow the OS only when no theme is pinned at all (including named presets) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --lk-bg: #07080c;
-    --lk-bg-elev: #0f1118;
-    --lk-fg: #f4f7fb;
-    --lk-fg-muted: rgba(244, 247, 251, 0.64);
-    --lk-fg-subtle: rgba(244, 247, 251, 0.54);
+    --lk-bg: #0c0e13;
+    --lk-bg-elev: #161920;
+    --lk-fg: #eef0f5;
+    --lk-fg-muted: #a3a9b8;
+    --lk-fg-subtle: #727889;
 
     --lk-accent: #5b8cff;
-    --lk-accent-soft: rgba(91, 140, 255, 0.22);
+    --lk-accent-soft: rgba(91, 140, 255, 0.17);
 
     --lk-success: #34d27b;
     --lk-warning: #f3b14b;
     --lk-danger: #ff5a5f;
 
-    --lk-hue-blue: #6f97ff;
-    --lk-hue-blue-soft: rgba(111, 151, 255, 0.2);
-    --lk-hue-blue-ink: #b0c6ff;
-    --lk-hue-amber: #f0b24a;
-    --lk-hue-amber-soft: rgba(240, 178, 74, 0.18);
-    --lk-hue-amber-ink: #f7cf89;
-    --lk-hue-purple: #a68cff;
-    --lk-hue-purple-soft: rgba(166, 140, 255, 0.2);
-    --lk-hue-purple-ink: #cdbdff;
-    --lk-hue-teal: #4fd1a7;
-    --lk-hue-teal-soft: rgba(79, 209, 167, 0.17);
-    --lk-hue-teal-ink: #93e7ca;
-    --lk-hue-coral: #ff8a6b;
-    --lk-hue-coral-soft: rgba(255, 138, 107, 0.18);
-    --lk-hue-coral-ink: #ffb6a2;
-    --lk-hue-gray: #5c6371;
-    --lk-hue-gray-soft: rgba(255, 255, 255, 0.08);
-    --lk-hue-gray-ink: rgba(244, 247, 251, 0.66);
+    --lk-hue-blue: #5b8cff;
+    --lk-hue-blue-soft: rgba(91, 140, 255, 0.17);
+    --lk-hue-blue-ink: #a9c2ff;
+    --lk-hue-amber: #f0a640;
+    --lk-hue-amber-soft: rgba(240, 166, 64, 0.17);
+    --lk-hue-amber-ink: #f7c985;
+    --lk-hue-purple: #9c82f0;
+    --lk-hue-purple-soft: rgba(156, 130, 240, 0.18);
+    --lk-hue-purple-ink: #cdbefa;
+    --lk-hue-teal: #2cc4a8;
+    --lk-hue-teal-soft: rgba(44, 196, 168, 0.16);
+    --lk-hue-teal-ink: #8fe6d4;
+    --lk-hue-coral: #f07b55;
+    --lk-hue-coral-soft: rgba(240, 123, 85, 0.17);
+    --lk-hue-coral-ink: #f8b39b;
+    --lk-hue-gray: #3a3f4b;
+    --lk-hue-gray-soft: rgba(255, 255, 255, 0.06);
+    --lk-hue-gray-ink: #a3a9b8;
 
     --lk-glass-tint: rgba(255, 255, 255, 0.1);
     --lk-glass-tint-strong: rgba(255, 255, 255, 0.16);

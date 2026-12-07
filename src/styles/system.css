@@ -22,29 +22,30 @@
   --lk-system-brown: #a2845e;
   --lk-system-gray: #8e8e93;
 
-  /* Brand accent: iOS systemBlue darkened (6 Dec 2026) so white button text
-     and blue link text both clear 4.5:1. systemBlue itself gives 4.0:1. */
-  --lk-accent: #0062d6;
+  /* Default palette = the evaluation sketches Saeed approved on 7 Dec 2026
+     (text, page, lines, accent and status hues). White on this accent is
+     4.55:1; as link text on the page it is 3.98:1 (themes.test.ts). */
+  --lk-accent: #2f6fed;
   --lk-accent-fg: #ffffff;
-  --lk-accent-soft: rgba(0, 98, 214, 0.14);
+  --lk-accent-soft: rgba(47, 111, 237, 0.12);
 
   /* ---- label hierarchy (light) ---- */
-  --lk-label: rgba(0, 0, 0, 1);
-  --lk-label-secondary: rgba(60, 60, 67, 0.6);
-  --lk-label-tertiary: rgba(60, 60, 67, 0.3);
+  --lk-label: #14161b;
+  --lk-label-secondary: #5b6170;
+  --lk-label-tertiary: #8a90a0;
   --lk-label-quaternary: rgba(60, 60, 67, 0.18);
 
   /* ---- fill hierarchy (controls, light) ---- */
   --lk-fill: rgba(120, 120, 128, 0.2);
   --lk-fill-secondary: rgba(120, 120, 128, 0.16);
   --lk-fill-tertiary: rgba(118, 118, 128, 0.12);
-  --lk-fill-quaternary: rgba(116, 116, 128, 0.08);
+  --lk-fill-quaternary: rgba(20, 22, 27, 0.045);
 
   /* ---- grouped backgrounds (light) ---- */
   --lk-bg-grouped: #f2f2f7;
   --lk-bg-grouped-secondary: #ffffff;
   --lk-bg-grouped-tertiary: #f2f2f7;
-  --lk-separator: rgba(60, 60, 67, 0.29);
+  --lk-separator: rgba(20, 22, 27, 0.09);
   --lk-separator-opaque: #c6c6c8;
 
   /* ---- Liquid Glass material recipes (light) ---- */
@@ -129,24 +130,24 @@
   --lk-system-brown: #ac8e68;
   --lk-system-gray: #8e8e93;
 
-  --lk-accent: #0a84ff;
-  --lk-accent-fg: #00142e;
-  --lk-accent-soft: rgba(10, 132, 255, 0.24);
+  --lk-accent: #5b8cff;
+  --lk-accent-fg: #ffffff;
+  --lk-accent-soft: rgba(91, 140, 255, 0.17);
 
-  --lk-label: rgba(255, 255, 255, 1);
-  --lk-label-secondary: rgba(235, 235, 245, 0.6);
-  --lk-label-tertiary: rgba(235, 235, 245, 0.3);
+  --lk-label: #eef0f5;
+  --lk-label-secondary: #a3a9b8;
+  --lk-label-tertiary: #727889;
   --lk-label-quaternary: rgba(235, 235, 245, 0.16);
 
   --lk-fill: rgba(120, 120, 128, 0.36);
   --lk-fill-secondary: rgba(120, 120, 128, 0.32);
   --lk-fill-tertiary: rgba(118, 118, 128, 0.24);
-  --lk-fill-quaternary: rgba(118, 118, 128, 0.18);
+  --lk-fill-quaternary: rgba(255, 255, 255, 0.06);
 
   --lk-bg-grouped: #000000;
   --lk-bg-grouped-secondary: #1c1c1e;
   --lk-bg-grouped-tertiary: #2c2c2e;
-  --lk-separator: rgba(84, 84, 88, 0.6);
+  --lk-separator: rgba(255, 255, 255, 0.08);
   --lk-separator-opaque: #38383a;
 
   --lk-mat-ultrathin-tint: rgba(30, 30, 33, 0.44);
@@ -171,24 +172,24 @@
     --lk-system-brown: #ac8e68;
     --lk-system-gray: #8e8e93;
 
-    --lk-accent: #0a84ff;
-    --lk-accent-fg: #00142e;
-    --lk-accent-soft: rgba(10, 132, 255, 0.24);
+    --lk-accent: #5b8cff;
+    --lk-accent-fg: #ffffff;
+    --lk-accent-soft: rgba(91, 140, 255, 0.17);
 
-    --lk-label: rgba(255, 255, 255, 1);
-    --lk-label-secondary: rgba(235, 235, 245, 0.6);
-    --lk-label-tertiary: rgba(235, 235, 245, 0.3);
+    --lk-label: #eef0f5;
+    --lk-label-secondary: #a3a9b8;
+    --lk-label-tertiary: #727889;
     --lk-label-quaternary: rgba(235, 235, 245, 0.16);
 
     --lk-fill: rgba(120, 120, 128, 0.36);
     --lk-fill-secondary: rgba(120, 120, 128, 0.32);
     --lk-fill-tertiary: rgba(118, 118, 128, 0.24);
-    --lk-fill-quaternary: rgba(118, 118, 128, 0.18);
+    --lk-fill-quaternary: rgba(255, 255, 255, 0.06);
 
     --lk-bg-grouped: #000000;
     --lk-bg-grouped-secondary: #1c1c1e;
     --lk-bg-grouped-tertiary: #2c2c2e;
-    --lk-separator: rgba(84, 84, 88, 0.6);
+    --lk-separator: rgba(255, 255, 255, 0.08);
     --lk-separator-opaque: #38383a;
 
     --lk-mat-ultrathin-tint: rgba(30, 30, 33, 0.44);

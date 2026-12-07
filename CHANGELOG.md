@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.24
+
+- The default theme now uses the palette of the evaluation sketches Saeed approved on 7 December 2026 ("the sketch looks better. i want you make them jsut like that. everything."). Light: page `#edf0f5`, raised surface `#ffffff`, text `#14161b`, secondary `#5b6170`, faint `#8a90a0`, accent `#2f6fed`, separators `rgba(20,22,27,.09)`, control fill (`--lk-fill-quaternary`) `rgba(20,22,27,.045)`. Dark: page `#0c0e13`, surface `#161920`, text `#eef0f5`, secondary `#a3a9b8`, faint `#727889`, accent `#5b8cff` with white button text, separators `rgba(255,255,255,.08)`. The label hierarchy (`--lk-label*`) follows the same text colours, and the status hues (blue, amber, purple, teal, coral, gray) take the sketch's base, soft and ink values. Separators are much lighter than the iOS values they replace. This changes every app on the default theme; the named palettes keep their own colours.
+- Five default values sit under the readability floors that the named palettes meet: light secondary text 5.42:1 (floor 6), light faint text 2.79:1 and accent link text 3.98:1 (floor 4.5), dark faint text 3.99:1 on raised surfaces and white on the dark accent 3.16:1 (floor 4.5). `themes.test.ts` holds the default theme to these ratios so nothing drops further. Increased contrast still raises secondary and faint text to the body colour.
+- `ChoiceTiles` tiles use the control fill (`--lk-fill-quaternary`), as in the sketches.
+
 ## 0.5.1-deepspring.23
 
 - `Sidebar` items are regular weight (400) in the theme's muted text colour (`--lk-fg-muted`), with the current place still filled with the accent. They were weight 500 in the label colour, which read heavier than the sketches Saeed approved on 7 December 2026. This changes every sidebar.

@@ -24,6 +24,18 @@ const TEXT_FLOORS: Record<string, number> = {
   danger: 4.5,
 }
 const BUTTON_TEXT_FLOOR = 4.5 // --lk-accent-fg on --lk-accent
+/**
+ * The default theme is the palette of the evaluation sketches Saeed approved.
+ * Saeed, 7 December 2026: "the sketch looks better. i want you make them jsut
+ * like that. everything." Five of its values sit under the floors above, so the
+ * default theme is held to the sketch's own ratios instead: any further drop
+ * still fails. Increased contrast (a11y.css) raises muted and faint text to the
+ * body colour. The named palettes keep the full floors.
+ */
+const DEFAULT_FLOORS: Record<'light' | 'dark', Record<string, number>> = {
+  light: { 'fg-muted': 5.4, 'fg-subtle': 2.75, accent: 3.95 },
+  dark: { 'fg-subtle': 3.95, button: 3.15 },
+}
 /** OKLCH chroma of the page background: above this a page reads as a colour wash. */
 const MAX_BG_CHROMA = { light: 0.016, dark: 0.045 }
 /**
@@ -156,7 +168,8 @@ describe('theme readability', () => {
     const t = (k: string) => parse(tokens[`--lk-${k}`])
     describe(`${name} ${mode}`, () => {
       it('keeps every text colour above its contrast floor on both surfaces', () => {
-        for (const [token, floor] of Object.entries(TEXT_FLOORS)) {
+        for (const [token, base] of Object.entries(TEXT_FLOORS)) {
+          const floor = (name === 'default' && DEFAULT_FLOORS[mode][token]) || base
           for (const surface of ['bg', 'bg-elev']) {
             const ratio = contrast(over(t(token), t(surface)), t(surface))
             expect(+ratio.toFixed(2), `--lk-${token} on --lk-${surface}`).toBeGreaterThanOrEqual(
@@ -168,7 +181,7 @@ describe('theme readability', () => {
 
       it('keeps button text readable on the accent', () => {
         expect(+contrast(t('accent-fg'), t('accent')).toFixed(2)).toBeGreaterThanOrEqual(
-          BUTTON_TEXT_FLOOR,
+          (name === 'default' && DEFAULT_FLOORS[mode].button) || BUTTON_TEXT_FLOOR,
         )
       })
 
