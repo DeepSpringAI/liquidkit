@@ -21,6 +21,14 @@
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
+  /* A label squeezed by its container ends in an ellipsis instead of running off
+     both sides of a centred button. The block padding, given back by the
+     negative margin, keeps descenders and Arabic marks inside the clip. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-block: 0.25em;
+  margin-block: -0.25em;
 }
 
 .lk-btn__icon {
