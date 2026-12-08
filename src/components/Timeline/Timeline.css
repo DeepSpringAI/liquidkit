@@ -16,7 +16,8 @@
   flex: none;
   width: 9px;
   height: 9px;
-  margin: 5px 0 0 1px;
+  margin-block: 5px 0;
+  margin-inline: 1px 0;
   border-radius: 50%;
   background: var(--lk-h);
 }

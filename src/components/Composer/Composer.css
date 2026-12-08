@@ -22,7 +22,8 @@
    leading edge, while the controls on the trailing edge bring their own. */
 .lk-composer__bar {
   display: flex;
-  padding: 8px 8px 8px 18px;
+  padding-block: 8px;
+  padding-inline: 18px 8px;
   transition:
     box-shadow var(--lk-duration-fast) var(--lk-ease),
     border-color var(--lk-duration-fast) var(--lk-ease);

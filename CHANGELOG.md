@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.27
+
+- Right to left: Journey, Composer and Timeline space their leading edge with logical properties. The vertical Journey (phones) reserved its marker room on the left with `padding: 0 0 14px 28px`, so in an Arabic page the marker, which already sat on the right, overlapped the step labels. Composer's 18px field indent and Timeline's dot offset follow the reading direction the same way. Found 8 December 2026 on TheMachine's evaluation screen in Arabic at phone size.
+
 ## 0.5.1-deepspring.26
 
 - Right to left: Menu and Select panels align "start" and "end" with the reading direction. In an Arabic page a `top-start` menu now opens against the trigger's right edge (it opened against the left), and the pop animation grows from that corner. `useAnchoredPosition` reads the anchor's `direction` (the panel's for a context menu's virtual anchor). Found 8 December 2026 on TheMachine's account menu in Arabic.
