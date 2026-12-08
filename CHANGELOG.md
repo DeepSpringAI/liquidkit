@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.1-deepspring.26
+
+- Right to left: Menu and Select panels align "start" and "end" with the reading direction. In an Arabic page a `top-start` menu now opens against the trigger's right edge (it opened against the left), and the pop animation grows from that corner. `useAnchoredPosition` reads the anchor's `direction` (the panel's for a context menu's virtual anchor). Found 8 December 2026 on TheMachine's account menu in Arabic.
+
 ## 0.5.1-deepspring.25
 
 - New token `--lk-accent-ink`: the accent used as text on the page (links, selected tabs and menu items, badges, table sort, select check, toast icon, pricing price, code keywords). In the default theme it is a slightly deeper blue (`#2a64dc` light, 4.65:1 on the page) than the button fill (`#2f6fed`), which stays as in the sketches; dark keeps `#5b8cff`. Named palettes set it to their own accent (`[data-palette]` in themes.css), so they are unchanged. Components read `var(--lk-accent-ink, var(--lk-accent))`.

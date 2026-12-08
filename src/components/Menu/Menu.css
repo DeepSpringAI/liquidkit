@@ -41,6 +41,19 @@
 .lk-menu__panel--top-end {
   transform-origin: bottom right;
 }
+/* Right to left: start is the right edge (useAnchoredPosition aligns it there). */
+[dir='rtl'] .lk-menu__panel--bottom-start {
+  transform-origin: top right;
+}
+[dir='rtl'] .lk-menu__panel--bottom-end {
+  transform-origin: top left;
+}
+[dir='rtl'] .lk-menu__panel--top-start {
+  transform-origin: bottom right;
+}
+[dir='rtl'] .lk-menu__panel--top-end {
+  transform-origin: bottom left;
+}
 
 .lk-menu__item {
   display: flex;

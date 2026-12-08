@@ -78,7 +78,12 @@ export function useAnchoredPosition(
         : spaceBelow < p.height + gap && spaceAbove > spaceBelow
     const top = placeTop ? a.top - gap - p.height : a.bottom + gap
 
-    let left = align === 'end' ? a.right - p.width : a.left
+    // Start and end follow the anchor's writing direction: in a right-to-left
+    // page "start" is the anchor's right edge. A context menu's anchor is only a
+    // rect, so read the direction from the panel, which inherits the page's.
+    const rtl = getComputedStyle(anchor instanceof Element ? anchor : panel).direction === 'rtl'
+    const alignRight = (align === 'end') !== rtl
+    let left = alignRight ? a.right - p.width : a.left
     left = Math.max(8, Math.min(left, vw - p.width - 8))
 
     setStyle({
